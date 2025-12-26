@@ -1,0 +1,2807 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>macOS 快捷键学习清单（可打标签）</title>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --card: #111522;
+        --muted: #8b93a8;
+        --text: #e9ecf6;
+        --accent: #7aa2ff;
+        --accent2: #9bffd4;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        --kbd: rgba(255, 255, 255, 0.06);
+        --kbdBorder: rgba(255, 255, 255, 0.12);
+        --danger: #ff6b6b;
+        --ok: #9bffd4;
+        --warn: #ffd166;
+        --radius: 16px;
+        --radiusSm: 12px;
+        --container: 1100px;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f6f7fb;
+          --card: #ffffff;
+          --muted: #5b647a;
+          --text: #0b1020;
+          --accent: #2f6bff;
+          --accent2: #0dbf7d;
+          --border: rgba(15, 25, 55, 0.12);
+          --shadow: 0 12px 40px rgba(15, 25, 55, 0.12);
+          --kbd: rgba(15, 25, 55, 0.04);
+          --kbdBorder: rgba(15, 25, 55, 0.14);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
+          "Microsoft YaHei", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+      }
+
+      header.hero {
+        padding: 26px 0 16px;
+      }
+
+      .title {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 2.6vw, 40px);
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 14px 0 12px;
+        backdrop-filter: blur(14px);
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 12, 18, 0.86),
+          rgba(10, 12, 18, 0.5) 65%,
+          transparent
+        );
+        border-bottom: 1px solid transparent;
+      }
+
+      @media (prefers-color-scheme: light) {
+        .topbar {
+          background: linear-gradient(
+            to bottom,
+            rgba(246, 247, 251, 0.92),
+            rgba(246, 247, 251, 0.68) 65%,
+            transparent
+          );
+        }
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      @media (max-width: 880px) {
+        .controls {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .searchCard {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .searchRow {
+        gap: 12px;
+      }
+
+      .searchRow input[type="search"] {
+        flex: 1;
+        min-width: 240px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 12px 12px;
+        border-radius: 12px;
+        outline: none;
+      }
+
+      .searchRow input[type="search"]::placeholder {
+        color: color-mix(in srgb, var(--muted) 80%, transparent);
+      }
+
+      .pillBtn {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.08s ease, background 0.15s ease;
+      }
+
+      .pillBtn:active {
+        transform: translateY(1px);
+      }
+
+      .pillBtn[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+        background: color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+
+      .hint {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .filters {
+        display: grid;
+        gap: 12px;
+      }
+
+      .filterCard {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 14px;
+      }
+
+      .filterTitle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .filterTitle h2 {
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        color: color-mix(in srgb, var(--muted) 70%, var(--text));
+        text-transform: uppercase;
+      }
+
+      .stats {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      label.toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        user-select: none;
+      }
+
+      label.toggle input {
+        accent-color: var(--accent);
+      }
+
+      main {
+        margin-top: 18px;
+      }
+
+      .sectionTitle {
+        margin: 22px 0 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .sectionTitle h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+
+      .sectionTitle .anchor {
+        color: var(--muted);
+        font-size: 13px;
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        border-radius: 999px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      article.card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .cardTop {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .combo {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        padding: 6px 9px;
+        border-radius: 10px;
+        border: 1px solid var(--kbdBorder);
+        background: var(--kbd);
+        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      .meta h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .meta .one {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .badges {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .badge {
+        font-size: 12px;
+        color: color-mix(in srgb, var(--muted) 68%, var(--text));
+        border: 1px solid var(--border);
+        background: transparent;
+        padding: 5px 8px;
+        border-radius: 999px;
+      }
+
+      .badge.reco {
+        border-color: color-mix(in srgb, var(--accent2) 55%, var(--border));
+        background: color-mix(in srgb, var(--accent2) 14%, transparent);
+        color: color-mix(in srgb, var(--accent2) 70%, var(--text));
+      }
+
+      .actions {
+        display: inline-flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 9px 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.08s ease, background 0.15s ease;
+        font-size: 13px;
+        user-select: none;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn.primary {
+        border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+      }
+
+      details {
+        margin-top: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+
+      details > summary {
+        cursor: pointer;
+        color: color-mix(in srgb, var(--muted) 60%, var(--text));
+        list-style: none;
+        user-select: none;
+      }
+
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details > summary .chev {
+        display: inline-block;
+        width: 1em;
+        transition: transform 0.15s ease;
+        transform: rotate(-90deg);
+      }
+
+      details[open] > summary .chev {
+        transform: rotate(0deg);
+      }
+
+      .detail {
+        margin-top: 10px;
+        color: color-mix(in srgb, var(--muted) 55%, var(--text));
+        font-size: 13.5px;
+      }
+
+      .detail p {
+        margin: 0 0 8px;
+      }
+
+      .detail ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+
+      .detail li {
+        margin: 6px 0;
+      }
+
+      .keyLegend {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .keyLegend {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .legendCard {
+        background: color-mix(in srgb, var(--card) 86%, transparent);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+      }
+
+      .legendCard h3 {
+        margin: 0 0 8px;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .legendGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .legendItem {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 10px 12px;
+        box-shadow: var(--shadow);
+        color: var(--text);
+        font-size: 13px;
+        display: none;
+        gap: 10px;
+        align-items: center;
+        max-width: calc(100vw - 20px);
+      }
+
+      .toast.show {
+        display: inline-flex;
+      }
+
+      .toast .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--ok);
+      }
+
+      .footer {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .footer .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .footer .links a {
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        border-radius: 999px;
+      }
+
+      .empty {
+        margin-top: 14px;
+        color: var(--muted);
+        background: color-mix(in srgb, var(--card) 60%, transparent);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+      }
+
+      /* --- 简洁清单布局（覆盖/补充） --- */
+      .topbar {
+        border-bottom: 1px solid var(--border);
+      }
+
+      h1 {
+        font-size: clamp(20px, 2.2vw, 28px);
+      }
+
+      .toolbar {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 1fr 160px 160px auto auto auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      @media (max-width: 980px) {
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field,
+      select.field {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        outline: none;
+      }
+
+      select.field {
+        appearance: none;
+      }
+
+      .togglesRow {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .panel {
+        margin-top: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+      }
+
+      .panel > summary {
+        cursor: pointer;
+        color: color-mix(in srgb, var(--muted) 70%, var(--text));
+        list-style: none;
+        user-select: none;
+        font-size: 13px;
+      }
+
+      .panel > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .list {
+        margin-top: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .listHeader,
+      .itemMain {
+        display: grid;
+        grid-template-columns: 230px 1fr 240px;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+      }
+
+      .listHeader {
+        background: color-mix(in srgb, var(--card) 96%, transparent);
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .listHeader {
+          display: none;
+        }
+
+        .itemMain {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .item {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .item:last-child {
+        border-bottom: none;
+      }
+
+      .itemTitle {
+        font-size: 14px;
+        margin: 0;
+        font-weight: 650;
+      }
+
+      .itemOne {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .itemMetaRow {
+        margin-top: 6px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .catPill {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 4px 8px;
+        border-radius: 999px;
+      }
+
+      .itemRight {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .tagBox {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border);
+        padding: 7px 10px;
+        border-radius: 999px;
+      }
+
+      .tagDot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--muted);
+      }
+
+      .tagBox[data-tag-key="todo"] .tagDot {
+        background: var(--warn);
+      }
+      .tagBox[data-tag-key="new"] .tagDot {
+        background: color-mix(in srgb, var(--accent) 70%, white);
+      }
+      .tagBox[data-tag-key="weak"] .tagDot {
+        background: color-mix(in srgb, var(--danger) 70%, white);
+      }
+      .tagBox[data-tag-key="strong"] .tagDot {
+        background: var(--ok);
+      }
+
+      .tagSelect {
+        border: none;
+        background: transparent;
+        color: var(--text);
+        outline: none;
+        font-size: 13px;
+      }
+
+      .item details {
+        margin: 0;
+        border-top: 1px solid var(--border);
+        padding: 10px 12px 12px;
+      }
+
+      .groupTitle {
+        margin-top: 16px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .groupTitle h2 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+  </head>
+	  <body id="top">
+	    <div class="topbar">
+	      <div class="container">
+	        <div class="row" style="justify-content: space-between; gap: 12px">
+	          <div>
+	            <h1>macOS 快捷键学习清单</h1>
+	            <div class="sub">
+	              给每个快捷键打标签：待学习 / 陌生 / 不熟练 / 熟练（可自定义）
+	            </div>
+	          </div>
+	          <div class="stats" id="stats">—</div>
+	        </div>
+
+	        <div class="toolbar" role="region" aria-label="搜索与筛选">
+	          <input
+	            id="q"
+	            class="field"
+	            type="search"
+	            placeholder="搜索：例如「截图」「Finder」「无格式粘贴」「窗口切换」「强制退出」…（按 / 聚焦）"
+	            autocomplete="off"
+	          />
+	          <select id="categorySelect" class="field" aria-label="分类筛选"></select>
+	          <select id="tagFilterSelect" class="field" aria-label="标签筛选"></select>
+	          <button id="clearBtn" class="btn" type="button">清空</button>
+	          <button id="expandBtn" class="btn primary" type="button">
+	            展开说明
+	          </button>
+	          <button id="resetTagsBtn" class="btn" type="button" title="把全部快捷键的标签重置为“待学习”">
+	            重置标签
+	          </button>
+	        </div>
+
+	        <div class="togglesRow">
+	          <label class="toggle"
+	            ><input id="onlyReco" type="checkbox" />只看推荐</label
+	          >
+	          <label class="toggle"
+	            ><input id="showKeyNames" type="checkbox" />显示键名</label
+	          >
+	          <label class="toggle"
+	            ><input id="groupByCategory" type="checkbox" checked />按分类分组</label
+	          >
+	          <label class="toggle"
+	            ><input id="sortByTag" type="checkbox" checked />按标签排序</label
+	          >
+	        </div>
+	      </div>
+	    </div>
+
+	    <div class="container">
+	      <main>
+	        <details class="panel" id="powerTipsPanel">
+	          <summary>特别好用（可展开）</summary>
+	          <div id="powerTips" style="margin-top: 10px"></div>
+	        </details>
+
+	        <details class="panel" id="legendPanel">
+	          <summary>键位符号速记（可展开）</summary>
+	          <div class="row" style="margin-top: 10px; flex-wrap: wrap">
+	            <span class="catPill"><kbd>⌘</kbd> Command</span>
+	            <span class="catPill"><kbd>⌥</kbd> Option</span>
+	            <span class="catPill"><kbd>⌃</kbd> Control</span>
+	            <span class="catPill"><kbd>⇧</kbd> Shift</span>
+	            <span class="catPill"><kbd>⎋</kbd> Esc</span>
+	            <span class="catPill"><kbd>␣</kbd> 空格</span>
+	            <span class="catPill"><kbd>⇥</kbd> Tab</span>
+	            <span class="catPill"><kbd>↑↓←→</kbd> 方向键</span>
+	          </div>
+	        </details>
+
+	        <div class="groupTitle" id="shortcutsTitle">
+	          <h2>学习清单</h2>
+	          <a class="anchor" href="#shortcutsTitle">#</a>
+	        </div>
+	        <div id="results"></div>
+	        <div id="empty" class="empty" style="display: none">
+	          没有匹配的快捷键。可以试试：把关键词换成更通用的词（例如「复制」「截图」），或把「分类/标签」切回“全部”，再取消「只看推荐」。
+	        </div>
+	      </main>
+
+	      <div class="footer">
+	        <div>
+	          备注：不同 macOS 版本或 App 可能会重写快捷键；如果发现冲突/不生效，建议到
+	          <span class="badge">系统设置</span> →
+	          <span class="badge">键盘</span> →
+	          <span class="badge">键盘快捷键</span>检查/自定义。
+	        </div>
+	        <div class="links">
+	          <a href="#powerTipsPanel">回到「特别好用」</a>
+	          <a href="#shortcutsTitle">回到「学习清单」</a>
+	          <a href="#top" id="toTop">回到顶部</a>
+	        </div>
+	      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="toastText">已复制</span>
+    </div>
+
+    <script>
+      const CATEGORIES = [
+        { id: "basic", name: "通用与效率", order: 10 },
+        { id: "text", name: "文本编辑与光标", order: 20 },
+        { id: "window", name: "窗口与桌面", order: 30 },
+        { id: "finder", name: "Finder 与文件管理", order: 40 },
+        { id: "screenshot", name: "截图与录屏", order: 50 },
+        { id: "browser", name: "Safari/浏览器通用", order: 60 },
+        { id: "spotlight", name: "Spotlight 与输入", order: 70 },
+        { id: "system", name: "系统级与故障排查", order: 80 },
+      ];
+
+      /**
+       * 组合键写法建议：把每个键拆开，渲染为 <kbd>…</kbd>
+       * - symbols: ["⌘","C"]
+       * - names:   ["Command","C"]
+       */
+      const SHORTCUTS = [
+        // 通用与效率
+        {
+          id: "copy",
+          category: "basic",
+          title: "复制",
+          one: "把选中内容复制到剪贴板。",
+          symbols: ["⌘", "C"],
+          names: ["Command", "C"],
+          tags: ["复制", "剪贴板", "通用"],
+          recommended: true,
+          detail: [
+            "怎么用：先选中一段文字/文件/图片，再按 ⌘C。",
+            "典型场景：在文档中复制一段话；在 Finder 里复制一个文件用于粘贴到其它目录。",
+            "注意：复制不会改变原内容；需要移动请配合「剪切/移动」（Finder 里用 ⌘C + ⌘⌥V）。",
+          ],
+        },
+        {
+          id: "paste",
+          category: "basic",
+          title: "粘贴",
+          one: "把剪贴板内容插入到当前光标位置/目标位置。",
+          symbols: ["⌘", "V"],
+          names: ["Command", "V"],
+          tags: ["粘贴", "剪贴板", "通用"],
+          recommended: true,
+          detail: [
+            "怎么用：把光标放到目标位置（或在 Finder 选中目标文件夹），按 ⌘V。",
+            "技巧：在 Finder 中，复制文件后到目标文件夹粘贴，会变成「复制到这里」。",
+          ],
+        },
+        {
+          id: "paste_plain",
+          category: "basic",
+          title: "无格式粘贴（纯文本）",
+          one: "粘贴时去掉原来的字体/颜色/大小等格式。",
+          symbols: ["⌥", "⇧", "⌘", "V"],
+          names: ["Option", "Shift", "Command", "V"],
+          tags: ["无格式", "纯文本", "粘贴", "不要样式"],
+          recommended: true,
+          detail: [
+            "怎么用：从网页/IM 里复制一段带格式的文字，在目标编辑器里按 ⌥⇧⌘V。",
+            "典型场景：写文档/邮件时统一排版；把网页代码片段粘到笔记里避免花里胡哨。",
+            "注意：部分 App 可能用自己的快捷键（例如某些编辑器会在菜单里写成「粘贴并匹配样式」）。",
+          ],
+        },
+        {
+          id: "cut_text",
+          category: "basic",
+          title: "剪切（文本/内容）",
+          one: "把选中内容移到剪贴板并从原处移除。",
+          symbols: ["⌘", "X"],
+          names: ["Command", "X"],
+          tags: ["剪切", "通用", "文本"],
+          recommended: false,
+          detail: [
+            "怎么用：选中文字/段落后按 ⌘X，再在目标处 ⌘V。",
+            "注意：Finder 对文件的「剪切」逻辑不同（见「移动到此处」）。",
+          ],
+        },
+        {
+          id: "undo",
+          category: "basic",
+          title: "撤销",
+          one: "回退到上一步操作。",
+          symbols: ["⌘", "Z"],
+          names: ["Command", "Z"],
+          tags: ["撤销", "后悔药"],
+          recommended: true,
+          detail: [
+            "怎么用：误删文字/误操作后按 ⌘Z。",
+            "技巧：很多 App 支持多次撤销；撤销不了时可看是否有「恢复」或历史记录。",
+          ],
+        },
+        {
+          id: "redo",
+          category: "basic",
+          title: "重做",
+          one: "把撤销过的操作再做回来。",
+          symbols: ["⇧", "⌘", "Z"],
+          names: ["Shift", "Command", "Z"],
+          tags: ["重做", "撤销"],
+          recommended: false,
+          detail: [
+            "怎么用：先 ⌘Z 撤销后，发现又要恢复，就按 ⇧⌘Z。",
+          ],
+        },
+        {
+          id: "find",
+          category: "basic",
+          title: "查找",
+          one: "在当前页面/文档里查找关键词。",
+          symbols: ["⌘", "F"],
+          names: ["Command", "F"],
+          tags: ["查找", "搜索", "文档"],
+          recommended: true,
+          detail: [
+            "怎么用：在浏览器/文档里按 ⌘F，输入关键词，回车或使用上下箭头跳转匹配项。",
+            "技巧：配合「全选」或「替换」可进行批量修改（很多 App 用 ⌘⌥F 打开替换）。",
+          ],
+        },
+        {
+          id: "find_next",
+          category: "basic",
+          title: "查找下一个匹配项",
+          one: "在查找结果中跳到下一处。",
+          symbols: ["⌘", "G"],
+          names: ["Command", "G"],
+          tags: ["查找", "下一个", "匹配"],
+          recommended: true,
+          detail: [
+            "怎么用：先 ⌘F 输入关键词，再按 ⌘G 跳到下一处匹配。",
+            "典型场景：在长网页/长文档里快速定位多个相同词。",
+          ],
+        },
+        {
+          id: "find_prev",
+          category: "basic",
+          title: "查找上一个匹配项",
+          one: "在查找结果中回到上一处。",
+          symbols: ["⇧", "⌘", "G"],
+          names: ["Shift", "Command", "G"],
+          tags: ["查找", "上一个", "匹配"],
+          recommended: false,
+          detail: [
+            "怎么用：先 ⌘F 搜索，再按 ⇧⌘G 回到上一处匹配。",
+          ],
+        },
+        {
+          id: "replace",
+          category: "basic",
+          title: "查找并替换（多数编辑场景）",
+          one: "批量替换文档中的文字（比手改快很多）。",
+          symbols: ["⌥", "⌘", "F"],
+          names: ["Option", "Command", "F"],
+          tags: ["替换", "批量修改", "查找"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌥⌘F（或在某些 App 中是 ⌘⌥F），输入“查找/替换”内容并执行。",
+            "典型场景：改统一术语；批量替换链接/变量名；修正拼写错误。",
+            "注意：批量替换前建议先备份或确认可撤销（⌘Z）。",
+          ],
+        },
+        {
+          id: "new_tab",
+          category: "basic",
+          title: "新建标签页（多数 App）",
+          one: "在支持标签页的 App 中新建一个标签页。",
+          symbols: ["⌘", "T"],
+          names: ["Command", "T"],
+          tags: ["标签页", "新建", "浏览器"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Safari/Chrome/Finder（标签页模式）等 App 中按 ⌘T。",
+            "典型场景：浏览器开新网页；Finder 里同一窗口开多个目录标签。",
+          ],
+        },
+        {
+          id: "close_tab",
+          category: "basic",
+          title: "关闭标签页/窗口",
+          one: "关闭当前标签页（或当前窗口）。",
+          symbols: ["⌘", "W"],
+          names: ["Command", "W"],
+          tags: ["关闭", "标签页", "窗口"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘W 关闭当前标签页；若没有标签页则关闭窗口。",
+            "注意：这不是退出 App（退出一般是 ⌘Q）。",
+          ],
+        },
+        {
+          id: "quit_app",
+          category: "basic",
+          title: "退出当前 App",
+          one: "真正退出应用，而不是仅关闭窗口。",
+          symbols: ["⌘", "Q"],
+          names: ["Command", "Q"],
+          tags: ["退出", "关闭", "应用"],
+          recommended: true,
+          detail: [
+            "怎么用：在目标 App 处于前台时按 ⌘Q。",
+            "注意：macOS 上关闭窗口不等于退出 App；想彻底结束进程就用 ⌘Q。",
+            "技巧：误触退出时，很多 App 会弹出保存提示；可先保存（⌘S）。",
+          ],
+        },
+        {
+          id: "save",
+          category: "basic",
+          title: "保存",
+          one: "保存当前文档/文件。",
+          symbols: ["⌘", "S"],
+          names: ["Command", "S"],
+          tags: ["保存", "文档"],
+          recommended: true,
+          detail: [
+            "怎么用：编辑过程中随时按 ⌘S。",
+            "技巧：重要操作前先保存，降低丢数据风险；部分 App 有自动保存但仍建议养成习惯。",
+          ],
+        },
+        {
+          id: "print",
+          category: "basic",
+          title: "打印",
+          one: "打开打印对话框。",
+          symbols: ["⌘", "P"],
+          names: ["Command", "P"],
+          tags: ["打印", "导出"],
+          recommended: false,
+          detail: [
+            "怎么用：在支持打印的 App 中按 ⌘P。",
+            "技巧：很多 App 的「导出 PDF」就在打印对话框里（左下角或「PDF」菜单）。",
+          ],
+        },
+        {
+          id: "preferences",
+          category: "basic",
+          title: "打开偏好设置/设置",
+          one: "快速打开当前 App 的设置界面（非常通用）。",
+          symbols: ["⌘", ","],
+          names: ["Command", ","],
+          tags: ["设置", "偏好设置", "Preferences"],
+          recommended: true,
+          detail: [
+            "怎么用：在大多数 App 中按 ⌘,（逗号）。",
+            "典型场景：浏览器改主页/代理；聊天工具改通知；开发工具改主题/字体。",
+            "提示：如果 App 没有设置页，可能不生效或会打开一个较简单的选项面板。",
+          ],
+        },
+        {
+          id: "open",
+          category: "basic",
+          title: "打开…",
+          one: "打开文件/项目（多数 App 支持）。",
+          symbols: ["⌘", "O"],
+          names: ["Command", "O"],
+          tags: ["打开", "文件"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘O，选择要打开的文件。",
+            "典型场景：在预览/图片/编辑器中打开本地文件；在 Office 中打开文档。",
+          ],
+        },
+        {
+          id: "new",
+          category: "basic",
+          title: "新建（文档/窗口/项目，依 App 而定）",
+          one: "在支持的 App 中新建一个内容单位。",
+          symbols: ["⌘", "N"],
+          names: ["Command", "N"],
+          tags: ["新建", "创建"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘N。",
+            "说明：不同 App 含义不同：可能是新建文档、新建窗口、新建会话等。",
+          ],
+        },
+        {
+          id: "zoom_in",
+          category: "basic",
+          title: "放大（缩放 +）",
+          one: "放大页面/内容显示比例。",
+          symbols: ["⌘", "+"],
+          names: ["Command", "+"],
+          tags: ["放大", "缩放"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘+（通常是 ⌘⇧=）。",
+            "典型场景：浏览网页、看 PDF、演示投屏时临时放大。",
+          ],
+        },
+        {
+          id: "zoom_out",
+          category: "basic",
+          title: "缩小（缩放 -）",
+          one: "缩小页面/内容显示比例。",
+          symbols: ["⌘", "-"],
+          names: ["Command", "-"],
+          tags: ["缩小", "缩放"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘-。",
+            "技巧：缩放过头了用 ⌘0 一键恢复默认比例。",
+          ],
+        },
+        {
+          id: "zoom_reset",
+          category: "basic",
+          title: "缩放恢复默认",
+          one: "把缩放比例恢复到默认（通常是 100%）。",
+          symbols: ["⌘", "0"],
+          names: ["Command", "0"],
+          tags: ["缩放", "默认"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘0。",
+            "典型场景：网页/文档被放大或缩小后，用它快速回到正常比例。",
+          ],
+        },
+
+        // 文本编辑与光标
+        {
+          id: "select_all",
+          category: "text",
+          title: "全选",
+          one: "选中当前区域/文档中的全部内容。",
+          symbols: ["⌘", "A"],
+          names: ["Command", "A"],
+          tags: ["全选", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：在输入框/文档里按 ⌘A。",
+            "典型场景：全选后复制；全选后替换；全选后删除。",
+          ],
+        },
+        {
+          id: "move_line_start",
+          category: "text",
+          title: "光标到行首",
+          one: "快速跳到当前行开头。",
+          symbols: ["⌘", "←"],
+          names: ["Command", "Left Arrow"],
+          tags: ["行首", "光标", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：在文本编辑时按 ⌘←。",
+            "技巧：配合 Shift 可变成「选择到行首」（⇧⌘←）。",
+          ],
+        },
+        {
+          id: "move_line_end",
+          category: "text",
+          title: "光标到行尾",
+          one: "快速跳到当前行末尾。",
+          symbols: ["⌘", "→"],
+          names: ["Command", "Right Arrow"],
+          tags: ["行尾", "光标", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：在文本编辑时按 ⌘→。",
+            "技巧：配合 Shift 可变成「选择到行尾」（⇧⌘→）。",
+          ],
+        },
+        {
+          id: "select_line_start",
+          category: "text",
+          title: "选择到行首",
+          one: "从光标位置一直选到当前行开头。",
+          symbols: ["⇧", "⌘", "←"],
+          names: ["Shift", "Command", "Left Arrow"],
+          tags: ["选择", "行首", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘←。",
+            "典型场景：快速删除一行开头多余空格；调整句子前半段。",
+          ],
+        },
+        {
+          id: "select_line_end",
+          category: "text",
+          title: "选择到行尾",
+          one: "从光标位置一直选到当前行末尾。",
+          symbols: ["⇧", "⌘", "→"],
+          names: ["Shift", "Command", "Right Arrow"],
+          tags: ["选择", "行尾", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘→。",
+            "典型场景：快速删掉行尾多余内容；对当前行后半段做替换。",
+          ],
+        },
+        {
+          id: "move_word_left",
+          category: "text",
+          title: "按词移动（向左）",
+          one: "以「单词/片段」为单位移动光标。",
+          symbols: ["⌥", "←"],
+          names: ["Option", "Left Arrow"],
+          tags: ["按词", "光标", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：在文本编辑时按 ⌥←。",
+            "典型场景：快速跨过一段英文单词；在代码中跳过变量名/路径片段。",
+          ],
+        },
+        {
+          id: "move_word_right",
+          category: "text",
+          title: "按词移动（向右）",
+          one: "以「单词/片段」为单位移动光标。",
+          symbols: ["⌥", "→"],
+          names: ["Option", "Right Arrow"],
+          tags: ["按词", "光标", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：在文本编辑时按 ⌥→。",
+            "技巧：配合 Shift 可变成「按词选择」（⇧⌥→），用来快速选中一段词组。",
+          ],
+        },
+        {
+          id: "doc_start",
+          category: "text",
+          title: "跳到文档开头",
+          one: "快速回到最顶部（长文档很实用）。",
+          symbols: ["⌘", "↑"],
+          names: ["Command", "Up Arrow"],
+          tags: ["顶部", "开头", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘↑。",
+            "提示：在某些网页/编辑器里会滚动到顶部；在文本框里会把光标移到开头。",
+          ],
+        },
+        {
+          id: "doc_end",
+          category: "text",
+          title: "跳到文档末尾",
+          one: "快速到最底部（长文档/日志很实用）。",
+          symbols: ["⌘", "↓"],
+          names: ["Command", "Down Arrow"],
+          tags: ["底部", "末尾", "文本"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘↓。",
+            "典型场景：看长聊天记录/日志文件；快速到文档末尾追加内容。",
+          ],
+        },
+        {
+          id: "select_doc_start",
+          category: "text",
+          title: "选择到文档开头",
+          one: "从光标处一直选到最顶部。",
+          symbols: ["⇧", "⌘", "↑"],
+          names: ["Shift", "Command", "Up Arrow"],
+          tags: ["选择", "顶部"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⇧⌘↑。",
+            "典型场景：批量删除或复制光标前的所有内容。",
+          ],
+        },
+        {
+          id: "select_doc_end",
+          category: "text",
+          title: "选择到文档末尾",
+          one: "从光标处一直选到最底部。",
+          symbols: ["⇧", "⌘", "↓"],
+          names: ["Shift", "Command", "Down Arrow"],
+          tags: ["选择", "底部"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⇧⌘↓。",
+            "典型场景：把光标后的内容整体复制/删除；编辑长文档时快速处理后半段。",
+          ],
+        },
+        {
+          id: "delete_prev_word",
+          category: "text",
+          title: "删除上一个词",
+          one: "按词删除，比一直按退格更快。",
+          symbols: ["⌥", "⌫"],
+          names: ["Option", "Delete"],
+          tags: ["删除", "按词", "退格"],
+          recommended: true,
+          detail: [
+            "怎么用：在光标处按 ⌥⌫，删除光标左侧的一个词/片段。",
+            "技巧：写代码/写邮件时特别省时间；误删可立刻 ⌘Z。",
+          ],
+        },
+        {
+          id: "delete_line",
+          category: "text",
+          title: "删除光标到行首/行尾（常用组合）",
+          one: "一键清理当前行的一段内容。",
+          symbols: ["⌃", "K / U"],
+          names: ["Control", "K / U"],
+          tags: ["删除", "行首", "行尾", "终端"],
+          recommended: false,
+          detail: [
+            "说明：在很多输入场景（尤其是 Terminal/部分编辑器）里，⌃K 删除到行尾，⌃U 删除到行首。",
+            "注意：并非所有 App 都支持；如果不生效，可用 ⇧⌘←/→ 先选择，再 ⌫ 删除。",
+          ],
+        },
+        {
+          id: "emoji_picker",
+          category: "text",
+          title: "表情与符号面板",
+          one: "在任何输入框快速插入 Emoji / 符号。",
+          symbols: ["⌃", "⌘", "␣"],
+          names: ["Control", "Command", "Space"],
+          tags: ["Emoji", "符号", "输入"],
+          recommended: true,
+          detail: [
+            "怎么用：光标在输入框内时按 ⌃⌘␣，搜索并回车插入。",
+            "技巧：不仅是 Emoji，还能插入货币符号、数学符号、箭头等。",
+          ],
+        },
+        {
+          id: "forward_delete",
+          category: "text",
+          title: "向前删除（Delete Forward）",
+          one: "删除光标右侧的字符（对齐 Windows 的 Delete）。",
+          symbols: ["Fn", "⌫"],
+          names: ["Fn", "Delete"],
+          tags: ["向前删除", "Delete"],
+          recommended: false,
+          detail: [
+            "怎么用：按 Fn+⌫（或在全尺寸键盘上直接用 Del）。",
+            "典型场景：编辑文本时删掉右侧字符；清理括号/标点等。",
+          ],
+        },
+
+        // 窗口与桌面
+        {
+          id: "app_switcher",
+          category: "window",
+          title: "切换应用（App 切换器）",
+          one: "在打开的 App 之间快速切换。",
+          symbols: ["⌘", "⇥"],
+          names: ["Command", "Tab"],
+          tags: ["切换", "应用", "多任务"],
+          recommended: true,
+          detail: [
+            "怎么用：按住 ⌘ 不放，点按 ⇥ 在 App 间切换，松开 ⌘ 确认进入。",
+            "技巧：按住 ⌘ 时用 ~（波浪键）可在同一 App 的窗口间切换（部分键盘布局略有差异）。",
+            "技巧：在切换器里按 Q 可退出选中 App（谨慎）。",
+          ],
+        },
+        {
+          id: "app_window_cycle",
+          category: "window",
+          title: "同一 App 内切换窗口",
+          one: "在当前 App 的多个窗口之间轮换。",
+          symbols: ["⌘", "`"],
+          names: ["Command", "`"],
+          tags: ["窗口", "切换", "同一应用"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘`（通常在 Tab 上方那颗键）。",
+            "典型场景：同一 App 开了多个文档窗口时快速切换。",
+            "注意：不同键盘布局该键可能显示为 ~ / ` / § 等，位置通常在 Tab 上方。",
+          ],
+        },
+        {
+          id: "toggle_full_screen",
+          category: "window",
+          title: "进入/退出全屏",
+          one: "把当前窗口切换为全屏或退出全屏。",
+          symbols: ["⌃", "⌘", "F"],
+          names: ["Control", "Command", "F"],
+          tags: ["全屏", "窗口"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃⌘F。",
+            "技巧：全屏后会单独占用一个桌面空间（Space），用 ⌃←/→ 可左右切换。",
+          ],
+        },
+        {
+          id: "toggle_dock",
+          category: "window",
+          title: "显示/隐藏 Dock",
+          one: "临时隐藏底部 Dock，释放屏幕空间。",
+          symbols: ["⌥", "⌘", "D"],
+          names: ["Option", "Command", "D"],
+          tags: ["Dock", "隐藏", "显示"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌥⌘D。",
+            "典型场景：小屏幕/投屏时需要更大可用空间；专注阅读或写作时。",
+          ],
+        },
+        {
+          id: "app_switcher_reverse",
+          category: "window",
+          title: "反向切换应用",
+          one: "在 App 切换器里倒着切。",
+          symbols: ["⇧", "⌘", "⇥"],
+          names: ["Shift", "Command", "Tab"],
+          tags: ["切换", "反向"],
+          recommended: false,
+          detail: [
+            "怎么用：按住 ⌘，同时按 ⇧ 再点按 ⇥。",
+          ],
+        },
+        {
+          id: "hide_app",
+          category: "window",
+          title: "隐藏当前 App",
+          one: "把当前 App 的窗口全部隐藏到后台。",
+          symbols: ["⌘", "H"],
+          names: ["Command", "H"],
+          tags: ["隐藏", "窗口"],
+          recommended: true,
+          detail: [
+            "怎么用：当前 App 前台时按 ⌘H。",
+            "典型场景：临时清屏看桌面/看别的窗口；开会共享屏幕时快速隐藏聊天窗口。",
+            "对比：最小化（⌘M）只最小化当前窗口；隐藏会隐藏整个 App 的所有窗口。",
+          ],
+        },
+        {
+          id: "hide_others",
+          category: "window",
+          title: "隐藏其它 App",
+          one: "只保留当前 App 在屏幕上，其它全部隐藏。",
+          symbols: ["⌥", "⌘", "H"],
+          names: ["Option", "Command", "H"],
+          tags: ["隐藏", "专注"],
+          recommended: true,
+          detail: [
+            "怎么用：在你想专注的 App 里按 ⌥⌘H。",
+            "技巧：想恢复别的窗口，去 Dock 点一下对应 App 即可。",
+          ],
+        },
+        {
+          id: "minimize",
+          category: "window",
+          title: "最小化当前窗口",
+          one: "把当前窗口最小化到 Dock。",
+          symbols: ["⌘", "M"],
+          names: ["Command", "M"],
+          tags: ["最小化", "窗口"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘M。",
+            "小心：最小化后有时不容易找回来，建议更常用「隐藏 App（⌘H）」或 Mission Control。",
+          ],
+        },
+        {
+          id: "mission_control",
+          category: "window",
+          title: "Mission Control（显示所有窗口/空间）",
+          one: "总览所有窗口与桌面空间，快速切换。",
+          symbols: ["⌃", "↑"],
+          names: ["Control", "Up Arrow"],
+          tags: ["Mission Control", "窗口总览", "桌面"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃↑，看到所有窗口后用鼠标或方向键选择。",
+            "技巧：在 Mission Control 顶部可管理多个桌面空间（Space）。",
+          ],
+        },
+        {
+          id: "app_expose",
+          category: "window",
+          title: "App Exposé（仅看当前 App 的窗口）",
+          one: "只展开当前 App 的所有窗口。",
+          symbols: ["⌃", "↓"],
+          names: ["Control", "Down Arrow"],
+          tags: ["窗口", "当前应用"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃↓。",
+            "典型场景：同一 App 开了多个文档/多个窗口时，快速找目标窗口。",
+          ],
+        },
+        {
+          id: "switch_space_left",
+          category: "window",
+          title: "切换到左侧桌面空间",
+          one: "在多个桌面（Space）之间左右切换。",
+          symbols: ["⌃", "←"],
+          names: ["Control", "Left Arrow"],
+          tags: ["桌面", "Space"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃←/⌃→。",
+            "前置：需要你有多个桌面空间（在 Mission Control 顶部新增）。",
+          ],
+        },
+        {
+          id: "switch_space_right",
+          category: "window",
+          title: "切换到右侧桌面空间",
+          one: "在多个桌面（Space）之间左右切换。",
+          symbols: ["⌃", "→"],
+          names: ["Control", "Right Arrow"],
+          tags: ["桌面", "Space"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃→。",
+            "提示：如果你只有一个桌面空间，这个快捷键不会有明显效果。",
+          ],
+        },
+        {
+          id: "show_desktop",
+          category: "window",
+          title: "显示桌面",
+          one: "把所有窗口暂时移开，快速看到桌面。",
+          symbols: ["Fn", "F11"],
+          names: ["Fn", "F11"],
+          tags: ["桌面", "显示桌面"],
+          recommended: false,
+          detail: [
+            "说明：不同键盘/设置可能是 F11 或 Fn+F11，或设置为其它 Mission Control 快捷键。",
+            "替代：也可以用触控板手势（张开四指）或 Mission Control。",
+          ],
+        },
+
+        // Finder 与文件管理
+        {
+          id: "finder_new_window",
+          category: "finder",
+          title: "Finder 新建窗口",
+          one: "快速打开一个新的 Finder 窗口。",
+          symbols: ["⌘", "N"],
+          names: ["Command", "N"],
+          tags: ["Finder", "新建", "窗口"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Finder 前台时按 ⌘N。",
+            "技巧：更推荐用「标签页」管理多个目录（⌘T）。",
+          ],
+        },
+        {
+          id: "finder_new_folder",
+          category: "finder",
+          title: "新建文件夹",
+          one: "在当前目录快速创建文件夹。",
+          symbols: ["⇧", "⌘", "N"],
+          names: ["Shift", "Command", "N"],
+          tags: ["Finder", "新建", "文件夹"],
+          recommended: true,
+          detail: [
+            "怎么用：Finder 中按 ⇧⌘N。",
+            "技巧：新建后直接输入文件夹名并回车确认；配合回车（⏎）也能快速重命名。",
+          ],
+        },
+        {
+          id: "finder_move_to_trash",
+          category: "finder",
+          title: "移到废纸篓",
+          one: "把选中文件/文件夹移动到废纸篓。",
+          symbols: ["⌘", "⌫"],
+          names: ["Command", "Delete"],
+          tags: ["Finder", "删除", "废纸篓"],
+          recommended: true,
+          detail: [
+            "怎么用：选中目标后按 ⌘⌫。",
+            "注意：这是“移到废纸篓”，不是立刻永久删除；误删可以去废纸篓恢复。",
+          ],
+        },
+        {
+          id: "finder_empty_trash",
+          category: "finder",
+          title: "清空废纸篓",
+          one: "彻底删除废纸篓里的内容。",
+          symbols: ["⇧", "⌘", "⌫"],
+          names: ["Shift", "Command", "Delete"],
+          tags: ["Finder", "废纸篓", "清空"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⇧⌘⌫（通常会弹确认）。",
+            "提示：清空后难以恢复，建议先确认是否需要备份。",
+          ],
+        },
+        {
+          id: "finder_empty_trash_no_confirm",
+          category: "finder",
+          title: "清空废纸篓（不提示确认，谨慎）",
+          one: "快速清空废纸篓，减少一次确认步骤。",
+          symbols: ["⌥", "⇧", "⌘", "⌫"],
+          names: ["Option", "Shift", "Command", "Delete"],
+          tags: ["Finder", "废纸篓", "危险"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌥⇧⌘⌫。",
+            "警告：不确认更容易误删，建议只在你非常确定时使用。",
+          ],
+        },
+        {
+          id: "finder_back",
+          category: "finder",
+          title: "后退/前进（目录导航）",
+          one: "像浏览器一样在目录访问历史中前进后退。",
+          symbols: ["⌘", "[ / ]"],
+          names: ["Command", "[ / ]"],
+          tags: ["Finder", "后退", "前进"],
+          recommended: true,
+          detail: [
+            "怎么用：⌘[ 后退，⌘] 前进。",
+            "典型场景：在多个目录间来回跳时，不用一直点工具栏按钮。",
+          ],
+        },
+        {
+          id: "finder_parent",
+          category: "finder",
+          title: "打开上级目录",
+          one: "快速回到父文件夹。",
+          symbols: ["⌘", "↑"],
+          names: ["Command", "Up Arrow"],
+          tags: ["Finder", "上级目录"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Finder 中按 ⌘↑。",
+            "典型场景：一路进入很深的目录后，快速回到上一级继续操作。",
+          ],
+        },
+        {
+          id: "finder_open_selected",
+          category: "finder",
+          title: "打开选中项",
+          one: "打开文件或进入文件夹。",
+          symbols: ["⌘", "↓"],
+          names: ["Command", "Down Arrow"],
+          tags: ["Finder", "打开"],
+          recommended: false,
+          detail: [
+            "怎么用：选中文件/文件夹，按 ⌘↓。",
+            "替代：回车（⏎）常用于重命名；双击则是直接打开。",
+          ],
+        },
+        {
+          id: "finder_view_icons",
+          category: "finder",
+          title: "切换视图：图标/列表/分栏/画廊",
+          one: "在不同文件浏览方式之间切换。",
+          symbols: ["⌘", "1/2/3/4"],
+          names: ["Command", "1/2/3/4"],
+          tags: ["Finder", "视图", "列表"],
+          recommended: false,
+          detail: [
+            "怎么用：⌘1 图标，⌘2 列表，⌘3 分栏，⌘4 画廊。",
+            "建议：做文件整理用列表（⌘2）更高效；看图片用画廊（⌘4）。",
+          ],
+        },
+        {
+          id: "finder_go_to_folder",
+          category: "finder",
+          title: "前往文件夹…",
+          one: "直接输入路径跳转目录。",
+          symbols: ["⇧", "⌘", "G"],
+          names: ["Shift", "Command", "G"],
+          tags: ["Finder", "路径", "跳转"],
+          recommended: true,
+          detail: [
+            "怎么用：Finder 中按 ⇧⌘G，输入例如 `~/Downloads` 或 `/Applications`。",
+            "技巧：输入路径后按 Tab 可自动补全；适合快速进入隐藏目录（如 `~/Library`）。",
+          ],
+        },
+        {
+          id: "finder_show_hidden",
+          category: "finder",
+          title: "显示/隐藏隐藏文件",
+          one: "快速切换隐藏文件显示（例如 .git、.env）。",
+          symbols: ["⇧", "⌘", "."],
+          names: ["Shift", "Command", "."],
+          tags: ["Finder", "隐藏文件", "点文件"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Finder 任意窗口中按 ⇧⌘.（句号）。",
+            "典型场景：找 .ssh、.gitignore、配置文件时；排查项目文件。",
+            "注意：只影响 Finder 显示，不会改变文件属性。",
+          ],
+        },
+        {
+          id: "finder_rename",
+          category: "finder",
+          title: "重命名文件",
+          one: "选中文件后直接改名。",
+          symbols: ["⏎"],
+          names: ["Return"],
+          tags: ["Finder", "重命名"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Finder 选中文件/文件夹，按回车（⏎），输入新名字再回车确认。",
+            "技巧：多选文件也能批量重命名（右键 → 重命名）。",
+          ],
+        },
+        {
+          id: "finder_duplicate",
+          category: "finder",
+          title: "制作副本",
+          one: "在同一目录快速复制一份。",
+          symbols: ["⌘", "D"],
+          names: ["Command", "D"],
+          tags: ["Finder", "副本", "复制"],
+          recommended: false,
+          detail: [
+            "怎么用：选中一个文件/文件夹，按 ⌘D，会生成「xxx 副本」。",
+            "典型场景：复制一份配置文件做对比；复制模板文件开始修改。",
+          ],
+        },
+        {
+          id: "finder_move_here",
+          category: "finder",
+          title: "移动到此处（Finder 真·剪切）",
+          one: "把已复制的文件移动到当前目录。",
+          combos: [
+            { symbols: ["⌘", "C"], names: ["Command", "C"] },
+            { symbols: ["⌘", "⌥", "V"], names: ["Command", "Option", "V"] },
+          ],
+          tags: ["Finder", "移动", "剪切"],
+          recommended: true,
+          detail: [
+            "怎么用：先在源目录选中文件 ⌘C；到目标目录后按 ⌘⌥V。",
+            "解释：Finder 里没有传统意义的「剪切文件」；这个组合等价于「把复制的文件移动过来」。",
+            "注意：如果剪贴板里是文本，⌘⌥V 的含义可能不同或不生效。",
+          ],
+        },
+        {
+          id: "finder_quicklook",
+          category: "finder",
+          title: "快速预览（Quick Look）",
+          one: "不打开文件就预览内容（图片/视频/PDF/文档等）。",
+          symbols: ["␣"],
+          names: ["Space"],
+          tags: ["Finder", "预览", "Quick Look"],
+          recommended: true,
+          detail: [
+            "怎么用：在 Finder 选中一个文件，按空格。",
+            "技巧：预览窗口里可以翻页、播放视频；还能用方向键切换下一个文件继续预览。",
+            "技巧：很多格式支持「标记」或复制文字（取决于文件类型）。",
+          ],
+        },
+        {
+          id: "finder_get_info",
+          category: "finder",
+          title: "显示简介（文件信息）",
+          one: "查看文件大小、创建时间、权限等。",
+          symbols: ["⌘", "I"],
+          names: ["Command", "I"],
+          tags: ["Finder", "信息", "属性"],
+          recommended: false,
+          detail: [
+            "怎么用：选中文件后按 ⌘I。",
+            "技巧：多选时能看到总大小；适合排查「磁盘空间去哪了」。",
+          ],
+        },
+
+        // 截图与录屏
+        {
+          id: "shot_full",
+          category: "screenshot",
+          title: "截全屏（保存到文件）",
+          one: "把整个屏幕截图保存到桌面/指定位置。",
+          symbols: ["⇧", "⌘", "3"],
+          names: ["Shift", "Command", "3"],
+          tags: ["截图", "全屏"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘3。",
+            "技巧：想复制到剪贴板而不是保存文件：加按 ⌃（Ctrl）→ ⌃⇧⌘3。",
+          ],
+        },
+        {
+          id: "shot_full_clip",
+          category: "screenshot",
+          title: "截全屏（复制到剪贴板）",
+          one: "全屏截图但不落文件，直接粘贴到聊天/文档。",
+          symbols: ["⌃", "⇧", "⌘", "3"],
+          names: ["Control", "Shift", "Command", "3"],
+          tags: ["截图", "全屏", "剪贴板"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃⇧⌘3，然后到目标处 ⌘V 粘贴。",
+            "典型场景：发 IM 给同事；写周报/PRD 贴截图；避免桌面堆满截图文件。",
+          ],
+        },
+        {
+          id: "shot_area",
+          category: "screenshot",
+          title: "截取选区（保存到文件）",
+          one: "拖出一块矩形区域截图。",
+          symbols: ["⇧", "⌘", "4"],
+          names: ["Shift", "Command", "4"],
+          tags: ["截图", "选区"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘4，出现十字光标后拖拽选择区域，松开完成截图。",
+            "技巧：选区时按住空格可移动选框位置；按住 Shift/Option 可调整边。",
+            "技巧：复制到剪贴板：加按 ⌃ → ⌃⇧⌘4。",
+          ],
+        },
+        {
+          id: "shot_area_clip",
+          category: "screenshot",
+          title: "截取选区（复制到剪贴板）",
+          one: "拖选一块区域截图，直接进入剪贴板。",
+          symbols: ["⌃", "⇧", "⌘", "4"],
+          names: ["Control", "Shift", "Command", "4"],
+          tags: ["截图", "选区", "剪贴板"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃⇧⌘4，拖拽选择区域，松开后即可 ⌘V 粘贴。",
+            "技巧：选区时按住空格可移动选框位置；误选可按 Esc 取消。",
+          ],
+        },
+        {
+          id: "shot_window",
+          category: "screenshot",
+          title: "截取窗口（保存到文件）",
+          one: "对某个窗口（带阴影）截图。",
+          symbols: ["⇧", "⌘", "4", "␣"],
+          names: ["Shift", "Command", "4", "Space"],
+          tags: ["截图", "窗口"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘4 后按空格，鼠标悬停到某个窗口高亮时点击。",
+            "技巧：按住 Option 可去掉窗口阴影（部分系统版本/设置下有效）。",
+          ],
+        },
+        {
+          id: "shot_window_clip",
+          category: "screenshot",
+          title: "截取窗口（复制到剪贴板）",
+          one: "对某个窗口截图并直接复制，适合快速贴图沟通。",
+          combos: [
+            { symbols: ["⌃", "⇧", "⌘", "4"], names: ["Control", "Shift", "Command", "4"] },
+            { symbols: ["␣"], names: ["Space"] },
+          ],
+          tags: ["截图", "窗口", "剪贴板"],
+          recommended: false,
+          detail: [
+            "怎么用：先按 ⌃⇧⌘4，再按空格切到“窗口截图模式”，点击目标窗口。",
+            "然后：到聊天/文档里用 ⌘V 粘贴。",
+          ],
+        },
+        {
+          id: "shot_toolbar",
+          category: "screenshot",
+          title: "截图/录屏工具栏",
+          one: "呼出统一工具栏（截图、录屏、定时、保存位置）。",
+          symbols: ["⇧", "⌘", "5"],
+          names: ["Shift", "Command", "5"],
+          tags: ["截图", "录屏", "工具栏"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘5，选择「截取全屏/窗口/选区」或「录制屏幕」。",
+            "强烈建议：在「选项」里把保存位置改为你常用的文件夹，避免桌面堆满截图。",
+            "技巧：支持定时截图（例如 5 秒后截图）。",
+          ],
+        },
+        {
+          id: "shot_touchbar",
+          category: "screenshot",
+          title: "截取 Touch Bar（有 Touch Bar 的机型）",
+          one: "把 Touch Bar 内容截图保存。",
+          symbols: ["⇧", "⌘", "6"],
+          names: ["Shift", "Command", "6"],
+          tags: ["截图", "Touch Bar"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⇧⌘6。",
+            "说明：仅适用于带 Touch Bar 的机型；没有 Touch Bar 的设备不会用到。",
+          ],
+        },
+
+        // Safari/浏览器通用
+        {
+          id: "browser_refresh",
+          category: "browser",
+          title: "刷新页面",
+          one: "重新加载当前网页内容。",
+          symbols: ["⌘", "R"],
+          names: ["Command", "R"],
+          tags: ["刷新", "网页"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘R。",
+            "技巧：如果需要强制刷新缓存（看具体浏览器），可能是 ⇧⌘R 或 ⌘⌥R。",
+          ],
+        },
+        {
+          id: "browser_back_forward",
+          category: "browser",
+          title: "后退/前进",
+          one: "在网页访问历史中前进或返回上一页。",
+          symbols: ["⌘", "[ / ]"],
+          names: ["Command", "[ / ]"],
+          tags: ["后退", "前进", "网页"],
+          recommended: true,
+          detail: [
+            "怎么用：⌘[ 后退，⌘] 前进。",
+            "技巧：在 Finder 里也能用同样的组合做目录导航。",
+          ],
+        },
+        {
+          id: "browser_address",
+          category: "browser",
+          title: "定位到地址栏",
+          one: "快速开始输入网址/搜索词。",
+          symbols: ["⌘", "L"],
+          names: ["Command", "L"],
+          tags: ["地址栏", "搜索"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘L，直接输入搜索词回车。",
+            "技巧：配合 ⌘T（新标签页）可快速打开多个搜索结果。",
+          ],
+        },
+        {
+          id: "browser_private",
+          category: "browser",
+          title: "新建隐私/无痕窗口",
+          one: "打开不记录历史/不使用常规 Cookie 的窗口（视浏览器实现）。",
+          symbols: ["⇧", "⌘", "N"],
+          names: ["Shift", "Command", "N"],
+          tags: ["隐私", "无痕", "私密浏览"],
+          recommended: false,
+          detail: [
+            "怎么用：在 Safari/Chrome 等浏览器按 ⇧⌘N。",
+            "注意：无痕/隐私并不等于匿名；网络侧仍可能记录访问行为。",
+          ],
+        },
+        {
+          id: "browser_bookmark",
+          category: "browser",
+          title: "收藏/书签当前页面",
+          one: "把当前网页加入书签/收藏。",
+          symbols: ["⌘", "D"],
+          names: ["Command", "D"],
+          tags: ["书签", "收藏"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘D，选择保存位置或文件夹。",
+            "技巧：整理书签时建议按主题分文件夹，后续更好查找。",
+          ],
+        },
+        {
+          id: "browser_history",
+          category: "browser",
+          title: "打开历史记录",
+          one: "查看最近访问的网页列表。",
+          symbols: ["⌘", "Y"],
+          names: ["Command", "Y"],
+          tags: ["历史记录", "最近访问"],
+          recommended: false,
+          detail: [
+            "怎么用：按 ⌘Y。",
+            "说明：不同浏览器 UI 可能不同，但大多支持类似快捷键。",
+          ],
+        },
+        {
+          id: "browser_downloads",
+          category: "browser",
+          title: "打开下载列表（部分浏览器）",
+          one: "查看正在下载/已下载的文件。",
+          symbols: ["⌥", "⌘", "L"],
+          names: ["Option", "Command", "L"],
+          tags: ["下载", "Downloads"],
+          recommended: false,
+          detail: [
+            "说明：Safari 常见是 ⌥⌘L；Chrome 可能不同（也可能用 ⌘J）。",
+            "如果不生效：在菜单里找「下载」并查看对应快捷键。",
+          ],
+        },
+        {
+          id: "safari_reader",
+          category: "browser",
+          title: "阅读器模式（Safari 常用）",
+          one: "把文章页变得干净、适合阅读。",
+          symbols: ["⇧", "⌘", "R"],
+          names: ["Shift", "Command", "R"],
+          tags: ["阅读模式", "Reader", "Safari"],
+          recommended: true,
+          detail: [
+            "怎么用：在支持阅读器的文章页按 ⇧⌘R。",
+            "提示：阅读器可提高可读性、减少广告干扰；不支持的页面不会生效。",
+          ],
+        },
+        {
+          id: "browser_reopen_tab",
+          category: "browser",
+          title: "重新打开刚关闭的标签页",
+          one: "误关标签页的后悔药。",
+          symbols: ["⇧", "⌘", "T"],
+          names: ["Shift", "Command", "T"],
+          tags: ["恢复标签页", "后悔药"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⇧⌘T，可多次按来逐个恢复。",
+          ],
+        },
+        {
+          id: "browser_next_tab",
+          category: "browser",
+          title: "切换到下一个/上一个标签页",
+          one: "在多个标签页中快速左右切换。",
+          symbols: ["⌃", "⇥ / ⇧⇥"],
+          names: ["Control", "Tab / Shift+Tab"],
+          tags: ["标签页", "切换"],
+          recommended: false,
+          detail: [
+            "说明：不同浏览器略有差异；很多浏览器支持 ⌃Tab 下一个，⌃⇧Tab 上一个。",
+            "替代：⌘⌥→/← 在部分浏览器中可切换标签页。",
+          ],
+        },
+
+        // Spotlight 与输入
+        {
+          id: "spotlight",
+          category: "spotlight",
+          title: "打开 Spotlight 搜索",
+          one: "全局搜索 App、文件、设置项，也能做计算/换算。",
+          symbols: ["⌘", "␣"],
+          names: ["Command", "Space"],
+          tags: ["Spotlight", "搜索", "启动应用"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌘␣，输入 App 名/文件名/联系人/算式（如 `128*1.06`）回车。",
+            "技巧：很多系统设置也能直接搜到（例如「键盘」「显示器」「蓝牙」）。",
+            "技巧：用于单位换算（如 `10 usd to cny`、`3km to m`，取决于系统语言与数据源）。",
+          ],
+        },
+        {
+          id: "lookup_word",
+          category: "spotlight",
+          title: "查词/释义（光标悬停查词）",
+          one: "快速查看单词释义、维基、Siri 建议等（取决于系统设置）。",
+          symbols: ["⌃", "⌘", "D"],
+          names: ["Control", "Command", "D"],
+          tags: ["查词", "词典", "Look Up"],
+          recommended: true,
+          detail: [
+            "怎么用：把鼠标悬停在某个词上（或选中一段文本），按 ⌃⌘D。",
+            "典型场景：阅读英文资料时不跳转页面就能查词；看 PDF 时快速看术语解释。",
+            "提示：也可用三指轻点触控板（如果你启用了“查找与数据检测”手势）。",
+          ],
+        },
+        {
+          id: "spotlight_finder",
+          category: "spotlight",
+          title: "Finder 搜索（当前目录/全局）",
+          one: "在 Finder 内搜索文件名与内容（取决于索引）。",
+          symbols: ["⌘", "F"],
+          names: ["Command", "F"],
+          tags: ["Finder", "搜索"],
+          recommended: false,
+          detail: [
+            "怎么用：Finder 里按 ⌘F，输入关键词。",
+            "技巧：用搜索范围切换「此 Mac」/「当前文件夹」。",
+          ],
+        },
+        {
+          id: "input_switch",
+          category: "spotlight",
+          title: "切换输入法（常见设置）",
+          one: "在中英文输入法之间快速切换。",
+          symbols: ["⌃", "␣"],
+          names: ["Control", "Space"],
+          tags: ["输入法", "中英文"],
+          recommended: true,
+          detail: [
+            "说明：该快捷键可在系统设置里自定义；有的人是 ⌘␣（如果 Spotlight 改了）。",
+            "建议：把 Spotlight 固定为 ⌘␣，输入法用 ⌃␣，避免冲突。",
+          ],
+        },
+
+        // 系统级与故障排查
+        {
+          id: "force_quit",
+          category: "system",
+          title: "强制退出（卡死救命键）",
+          one: "当 App 无响应时强制结束进程。",
+          symbols: ["⌥", "⌘", "⎋"],
+          names: ["Option", "Command", "Esc"],
+          tags: ["强制退出", "卡死", "无响应"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌥⌘⎋ 打开「强制退出应用程序」，选中卡死 App → 强制退出。",
+            "注意：强制退出可能导致未保存内容丢失；优先尝试等待或正常关闭。",
+            "替代：活动监视器也能结束进程（适合更高级的排查）。",
+          ],
+        },
+        {
+          id: "lock_screen",
+          category: "system",
+          title: "锁屏",
+          one: "离开座位时立刻锁定屏幕。",
+          symbols: ["⌃", "⌘", "Q"],
+          names: ["Control", "Command", "Q"],
+          tags: ["锁屏", "隐私", "安全"],
+          recommended: true,
+          detail: [
+            "怎么用：按 ⌃⌘Q。",
+            "建议：开会/工位离开都用它，比合盖更可控。",
+          ],
+        },
+        {
+          id: "logout_dialog",
+          category: "system",
+          title: "弹出注销/关机对话框（视系统设置）",
+          one: "快速呼出注销/睡眠/重启等操作。",
+          symbols: ["⌃", "⌥", "⌘", "⎋"],
+          names: ["Control", "Option", "Command", "Esc"],
+          tags: ["注销", "关机", "重启"],
+          recommended: false,
+          detail: [
+            "说明：不同版本/设置下可能略有差异；不生效时可用 Apple 菜单操作。",
+            "提示：对话框出现后按回车会确认默认操作，注意别误触。",
+          ],
+        },
+      ];
+
+      const POWER_TIPS = [
+        {
+          title: "Quick Look：不打开文件也能看",
+          one: "Finder 选中文件按空格，几乎所有格式都能预览。",
+          recommended: true,
+          relatedIds: ["finder_quicklook"],
+          steps: [
+            "在 Finder 里选中一个文件 → 按空格（␣）。",
+            "用方向键切换上/下一个文件继续预览；预览视频/PDF 时还能播放/翻页。",
+            "配合「显示隐藏文件」（⇧⌘.）可快速核对项目配置文件。",
+          ],
+        },
+        {
+          title: "截图工具栏：把截图保存到正确的地方",
+          one: "⇧⌘5 呼出工具栏，建议先把「选项→保存到」改成常用文件夹。",
+          recommended: true,
+          relatedIds: ["shot_toolbar", "shot_area", "shot_window", "shot_full"],
+          steps: [
+            "按 ⇧⌘5 → 选「选项」→ 设置保存位置（例如 Downloads/项目截图文件夹）。",
+            "用「定时器」做教程截图更稳（避免光标/菜单抖动）。",
+            "需要复制到剪贴板：用 ⌃⇧⌘3/4（全屏/选区）。",
+          ],
+        },
+        {
+          title: "无格式粘贴：统一文档排版",
+          one: "从网页复制到文档/邮件时，用 ⌥⇧⌘V 去掉样式。",
+          recommended: true,
+          relatedIds: ["paste_plain", "copy", "paste"],
+          steps: [
+            "先 ⌘C 复制 → 在目标位置用 ⌥⇧⌘V 粘贴。",
+            "特别适合写周报/需求/邮件：避免字号忽大忽小、颜色混乱。",
+            "如果某 App 不支持，找菜单项「粘贴并匹配样式」。",
+          ],
+        },
+        {
+          title: "⌥（Option）键：发现“隐藏的高级操作”",
+          one: "很多菜单/按钮在按住 Option 后会变身（例如 Finder 的“拷贝路径名”等）。",
+          recommended: true,
+          relatedIds: ["finder_go_to_folder", "finder_move_here"],
+          steps: [
+            "在菜单栏点击时按住 ⌥ 观察条目变化（很多地方会出现更高级的选项）。",
+            "Finder 中复制文件后，目标目录用 ⌘⌥V 可直接移动（省去“剪切”概念差异）。",
+            "配合 ⌥←/→ 在文本里按词移动，效率非常高。",
+          ],
+        },
+        {
+          title: "Spotlight：把“启动 + 搜索 + 计算”合到一起",
+          one: "⌘␣ 输入 App/文件/设置/算式，回车直达。",
+          recommended: true,
+          relatedIds: ["spotlight"],
+          steps: [
+            "按 ⌘␣，输入你要的：例如 `Keynote`、`蓝牙`、`128*1.06`。",
+            "把常用 App 记成“拼音首字母”也能搜（取决于系统索引与语言）。",
+            "如果你更常用输入法切换，把输入法快捷键改成 ⌃␣，避免和 Spotlight 冲突。",
+          ],
+        },
+        {
+          title: "查词不跳转：⌃⌘D 悬停查释义",
+          one: "读英文资料时特别顺手：不离开当前页面就能看释义。",
+          recommended: true,
+          relatedIds: ["lookup_word"],
+          steps: [
+            "鼠标悬停到单词上（或选中一段文本）→ 按 ⌃⌘D。",
+            "弹出的卡片里可看词典/维基/建议（取决于系统“查找与数据检测”设置）。",
+            "如果你习惯触控板：可尝试三指轻点（需要在系统设置里开启相关手势）。",
+          ],
+        },
+        {
+          title: "离开工位先锁屏：⌃⌘Q",
+          one: "一秒锁屏，防止信息暴露（比关屏/合盖更直接）。",
+          recommended: true,
+          relatedIds: ["lock_screen"],
+          steps: [
+            "离开座位前按 ⌃⌘Q。",
+            "建议配合自动锁定策略（例如几分钟不操作自动锁）。",
+          ],
+        },
+        {
+          title: "强制退出：卡死时先用这招",
+          one: "⌥⌘⎋ 打开强制退出面板，最快止损。",
+          recommended: true,
+          relatedIds: ["force_quit", "save"],
+          steps: [
+            "App 无响应时按 ⌥⌘⎋ → 选择卡死 App → 强制退出。",
+            "如果经常丢内容：养成 ⌘S 的保存习惯，或者在支持自动保存的 App 里确认版本历史。",
+          ],
+        },
+      ];
+
+      const state = {
+        q: "",
+        category: "all",
+        tagFilter: "all",
+        onlyReco: false,
+        showKeyNames: false,
+        expanded: false,
+        groupByCategory: true,
+        sortByTag: true,
+      };
+
+      const TAGS_PRESET = ["待学习", "陌生", "不熟练", "熟练"];
+      const DEFAULT_TAG = "待学习";
+      const STORAGE_TAGS_KEY = "macShortcutLearningTags.v1";
+      const STORAGE_CUSTOM_TAGS_KEY = "macShortcutCustomTags.v1";
+
+      const el = {
+        q: document.getElementById("q"),
+        clearBtn: document.getElementById("clearBtn"),
+        expandBtn: document.getElementById("expandBtn"),
+        categorySelect: document.getElementById("categorySelect"),
+        tagFilterSelect: document.getElementById("tagFilterSelect"),
+        resetTagsBtn: document.getElementById("resetTagsBtn"),
+        results: document.getElementById("results"),
+        stats: document.getElementById("stats"),
+        empty: document.getElementById("empty"),
+        onlyReco: document.getElementById("onlyReco"),
+        showKeyNames: document.getElementById("showKeyNames"),
+        groupByCategory: document.getElementById("groupByCategory"),
+        sortByTag: document.getElementById("sortByTag"),
+        toast: document.getElementById("toast"),
+        toastText: document.getElementById("toastText"),
+        powerTips: document.getElementById("powerTips"),
+      };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {
+          // ignore
+        }
+      }
+
+      const tagStore = {
+        map: loadJson(STORAGE_TAGS_KEY, {}),
+        custom: loadJson(STORAGE_CUSTOM_TAGS_KEY, []),
+      };
+
+      function normalizeTagName(tag) {
+        const t = String(tag || "").trim();
+        if (!t) return DEFAULT_TAG;
+        if (t.length > 16) return t.slice(0, 16);
+        return t;
+      }
+
+      function allTagOptions() {
+        const custom = Array.isArray(tagStore.custom) ? tagStore.custom : [];
+        const uniq = new Set();
+        for (const t of TAGS_PRESET) uniq.add(t);
+        for (const t of custom) uniq.add(normalizeTagName(t));
+        const map = tagStore.map && typeof tagStore.map === "object" ? tagStore.map : {};
+        for (const v of Object.values(map)) uniq.add(normalizeTagName(v));
+        return Array.from(uniq);
+      }
+
+      function getTagFor(id) {
+        const v = tagStore.map && Object.prototype.hasOwnProperty.call(tagStore.map, id)
+          ? tagStore.map[id]
+          : undefined;
+        return normalizeTagName(v || DEFAULT_TAG);
+      }
+
+      function setTagFor(id, tag) {
+        const t = normalizeTagName(tag);
+        tagStore.map = tagStore.map || {};
+        tagStore.map[id] = t;
+        saveJson(STORAGE_TAGS_KEY, tagStore.map);
+      }
+
+      function resetAllTags() {
+        tagStore.map = {};
+        saveJson(STORAGE_TAGS_KEY, tagStore.map);
+      }
+
+      function ensureCustomTag(tag) {
+        const t = normalizeTagName(tag);
+        if (TAGS_PRESET.includes(t)) return;
+        const custom = Array.isArray(tagStore.custom) ? tagStore.custom : [];
+        if (!custom.includes(t)) custom.push(t);
+        tagStore.custom = custom;
+        saveJson(STORAGE_CUSTOM_TAGS_KEY, tagStore.custom);
+      }
+
+      function tagKey(tagName) {
+        switch (tagName) {
+          case "待学习":
+            return "todo";
+          case "陌生":
+            return "new";
+          case "不熟练":
+            return "weak";
+          case "熟练":
+            return "strong";
+          default:
+            return "custom";
+        }
+      }
+
+      function normalizeText(text) {
+        return String(text || "")
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function comboToText(item, showKeyNames) {
+        if (item.combos && Array.isArray(item.combos) && item.combos.length) {
+          return item.combos
+            .map((c) => (showKeyNames ? c.names : c.symbols).join("+"))
+            .join(" → ");
+        }
+        const parts = showKeyNames ? item.names : item.symbols;
+        return (parts || []).join("+");
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function renderKbd(parts) {
+        return parts
+          .map((p) => `<kbd>${escapeHtml(p)}</kbd>`)
+          .join("");
+      }
+
+      function getCategoryName(categoryId) {
+        return CATEGORIES.find((c) => c.id === categoryId)?.name || categoryId;
+      }
+
+      function showToast(text) {
+        el.toastText.textContent = text;
+        el.toast.classList.add("show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 1400);
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "true");
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            ta.style.top = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok;
+          } catch (_) {
+            return false;
+          }
+        }
+      }
+
+      function matches(item, q) {
+        if (!q) return true;
+        const tag = getTagFor(item.id);
+        const hay = normalizeText(
+          [
+            item.title,
+            item.one,
+            getCategoryName(item.category),
+            tag,
+            ...(item.tags || []),
+            ...(item.detail || []),
+            comboToText(item, true),
+            comboToText(item, false),
+          ].join(" ")
+        );
+        return hay.includes(q);
+      }
+
+      function filteredShortcuts() {
+        const q = normalizeText(state.q);
+        return SHORTCUTS.filter((s) => {
+          if (state.onlyReco && !s.recommended) return false;
+          if (state.category !== "all" && s.category !== state.category) return false;
+          if (state.tagFilter !== "all" && getTagFor(s.id) !== state.tagFilter) return false;
+          return matches(s, q);
+        });
+      }
+
+      function renderCategorySelect() {
+        const options = [
+          { id: "all", name: "全部分类" },
+          ...CATEGORIES.slice().sort((a, b) => a.order - b.order),
+        ];
+        el.categorySelect.innerHTML = options
+          .map(
+            (c) =>
+              `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+          )
+          .join("");
+        el.categorySelect.value = state.category;
+        if (el.categorySelect.value !== state.category) state.category = "all";
+      }
+
+      function renderTagFilterSelect() {
+        const tags = allTagOptions();
+        const options = [{ id: "all", name: "全部标签" }, ...tags.map((t) => ({ id: t, name: t }))];
+        el.tagFilterSelect.innerHTML = options
+          .map(
+            (t) =>
+              `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`
+          )
+          .join("");
+        el.tagFilterSelect.value = state.tagFilter;
+        if (el.tagFilterSelect.value !== state.tagFilter) state.tagFilter = "all";
+      }
+
+      function renderPowerTips() {
+        el.powerTips.innerHTML = POWER_TIPS.map((tip) => {
+          const related = (tip.relatedIds || [])
+            .map((id) => SHORTCUTS.find((s) => s.id === id))
+            .filter(Boolean);
+          const relatedText =
+            related.length === 0
+              ? ""
+              : `相关快捷键：${related.map((s) => comboToText(s, false)).join("，")}`;
+          return `
+            <div class="item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px">
+              <div class="row" style="justify-content: space-between; gap: 12px">
+                <div>
+                  <div class="itemTitle">${escapeHtml(tip.title)}</div>
+                  <div class="itemOne">${escapeHtml(tip.one)}</div>
+                  ${
+                    relatedText
+                      ? `<div class="itemOne" style="margin-top:6px">${escapeHtml(
+                          relatedText
+                        )}</div>`
+                      : ""
+                  }
+                </div>
+                ${tip.recommended ? `<span class="badge reco">推荐</span>` : ""}
+              </div>
+              <div class="detail" style="margin-top:10px">
+                <ul>
+                  ${(tip.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function tagOrder(tagName) {
+        switch (tagName) {
+          case "待学习":
+            return 0;
+          case "陌生":
+            return 1;
+          case "不熟练":
+            return 2;
+          case "熟练":
+            return 3;
+          default:
+            return 4;
+        }
+      }
+
+      function renderTagOptionsHtml(current) {
+        const options = allTagOptions();
+        const ordered = options.slice().sort((a, b) => tagOrder(a) - tagOrder(b));
+        const base = ordered
+          .map((t) => {
+            const selected = t === current ? ' selected="selected"' : "";
+            return `<option value="${escapeHtml(t)}"${selected}>${escapeHtml(
+              t
+            )}</option>`;
+          })
+          .join("");
+        return `${base}<option value="__custom__">+ 自定义…</option>`;
+      }
+
+      function renderResults(items) {
+        const listHeader = `
+          <div class="listHeader">
+            <div>快捷键</div>
+            <div>功能</div>
+            <div style="text-align:right">标签 / 操作</div>
+          </div>
+        `;
+
+        const cats = CATEGORIES.slice().sort((a, b) => a.order - b.order);
+        const byCat = new Map();
+        for (const s of items) {
+          if (!byCat.has(s.category)) byCat.set(s.category, []);
+          byCat.get(s.category).push(s);
+        }
+
+        function sortList(list) {
+          list.sort((a, b) => {
+            if (state.sortByTag) {
+              const ta = getTagFor(a.id);
+              const tb = getTagFor(b.id);
+              const oa = tagOrder(ta);
+              const ob = tagOrder(tb);
+              if (oa !== ob) return oa - ob;
+            }
+            const ra = a.recommended ? 0 : 1;
+            const rb = b.recommended ? 0 : 1;
+            if (ra !== rb) return ra - rb;
+            return a.title.localeCompare(b.title, "zh-Hans-CN");
+          });
+        }
+
+        const html = [];
+        if (state.groupByCategory) {
+          for (const cat of cats) {
+            const list = byCat.get(cat.id) || [];
+            if (!list.length) continue;
+            sortList(list);
+            html.push(`
+              <div class="groupTitle" id="cat_${escapeHtml(cat.id)}">
+                <h2>${escapeHtml(cat.name)} <span class="sub">（${list.length}）</span></h2>
+                <a class="anchor" href="#cat_${escapeHtml(cat.id)}">#</a>
+              </div>
+              <div class="list">
+                ${listHeader}
+                ${list.map(renderShortcutRow).join("")}
+              </div>
+            `);
+          }
+        } else {
+          const all = items.slice();
+          sortList(all);
+          html.push(`
+            <div class="list">
+              ${listHeader}
+              ${all.map(renderShortcutRow).join("")}
+            </div>
+          `);
+        }
+
+        el.results.innerHTML = html.join("");
+
+        el.results.querySelectorAll("button[data-copy]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const text = btn.getAttribute("data-copy") || "";
+            const ok = await copyText(text);
+            showToast(ok ? `已复制：${text}` : "复制失败（可能被浏览器限制）");
+          });
+        });
+
+        el.results.querySelectorAll("select[data-tag-select]").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const id = sel.getAttribute("data-tag-select");
+            if (!id) return;
+            const value = sel.value;
+            if (value === "__custom__") {
+              const custom = window.prompt("输入自定义标签（例如：已掌握/要复习/常用）", "");
+              if (!custom) {
+                sel.value = getTagFor(id);
+                return;
+              }
+              const name = normalizeTagName(custom);
+              ensureCustomTag(name);
+              setTagFor(id, name);
+              render();
+              return;
+            }
+            setTagFor(id, value);
+            render();
+          });
+        });
+
+        if (state.expanded) {
+          el.results.querySelectorAll("details").forEach((d) => (d.open = true));
+        }
+      }
+
+      function renderComboForItem(item) {
+        if (item.combos && Array.isArray(item.combos) && item.combos.length) {
+          return item.combos
+            .map((c, idx) => {
+              const parts = state.showKeyNames ? c.names : c.symbols;
+              const html = `<span class="combo" aria-label="快捷键组合">${renderKbd(
+                parts
+              )}</span>`;
+              if (idx === item.combos.length - 1) return html;
+              return `${html}<span class="sub" style="padding:0 8px">→</span>`;
+            })
+            .join("");
+        }
+        const parts = state.showKeyNames ? item.names : item.symbols;
+        return `<span class="combo" aria-label="快捷键组合">${renderKbd(
+          parts
+        )}</span>`;
+      }
+
+      function renderShortcutRow(item) {
+        const combo = renderComboForItem(item);
+        const copyValue = comboToText(item, state.showKeyNames);
+        const currentTag = getTagFor(item.id);
+        const reco = item.recommended ? `<span class="badge reco">推荐</span>` : "";
+        const detailList =
+          (item.detail || []).length === 0
+            ? "<p>暂无补充说明。</p>"
+            : `<ul>${item.detail.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>`;
+        return `
+          <div class="item" data-id="${escapeHtml(item.id)}">
+            <div class="itemMain">
+              <div>${combo}</div>
+              <div>
+                <p class="itemTitle">${escapeHtml(item.title)}</p>
+                <p class="itemOne">${escapeHtml(item.one)}</p>
+                <div class="itemMetaRow">
+                  <span class="catPill">${escapeHtml(getCategoryName(item.category))}</span>
+                  ${reco}
+                </div>
+              </div>
+              <div class="itemRight">
+                <div class="tagBox" data-tag-key="${escapeHtml(tagKey(currentTag))}">
+                  <span class="tagDot" aria-hidden="true"></span>
+                  <select class="tagSelect" data-tag-select="${escapeHtml(
+                    item.id
+                  )}" aria-label="学习标签">
+                    ${renderTagOptionsHtml(currentTag)}
+                  </select>
+                </div>
+                <button class="btn" type="button" data-copy="${escapeHtml(copyValue)}">
+                  复制
+                </button>
+              </div>
+            </div>
+            <details>
+              <summary><span class="chev">▾</span> 详细说明</summary>
+              <div class="detail">${detailList}</div>
+            </details>
+          </div>
+        `;
+      }
+
+      function renderStats(visibleCount) {
+        const total = SHORTCUTS.length;
+        const q = normalizeText(state.q);
+        const visible = filteredShortcuts();
+        const counts = {};
+        for (const s of visible) {
+          const t = getTagFor(s.id);
+          counts[t] = (counts[t] || 0) + 1;
+        }
+        const orderedTags = allTagOptions().slice().sort((a, b) => tagOrder(a) - tagOrder(b));
+        const pieces = [];
+        pieces.push(`显示 ${visibleCount}/${total}`);
+        if (state.category !== "all") pieces.push(`分类：${getCategoryName(state.category)}`);
+        if (state.tagFilter !== "all") pieces.push(`标签：${state.tagFilter}`);
+        if (q) pieces.push(`关键词：${state.q}`);
+        const tagPart = orderedTags
+          .filter((t) => counts[t])
+          .map((t) => `${t} ${counts[t]}`)
+          .join(" · ");
+        if (tagPart) pieces.push(tagPart);
+        el.stats.textContent = pieces.join(" · ");
+      }
+
+      function render() {
+        renderCategorySelect();
+        renderTagFilterSelect();
+        renderPowerTips();
+        const items = filteredShortcuts();
+        renderResults(items);
+        renderStats(items.length);
+        el.empty.style.display = items.length === 0 ? "block" : "none";
+        el.expandBtn.textContent = state.expanded ? "收起说明" : "展开说明";
+      }
+
+      el.q.addEventListener("input", () => {
+        state.q = el.q.value;
+        render();
+      });
+      el.clearBtn.addEventListener("click", () => {
+        el.q.value = "";
+        state.q = "";
+        render();
+        el.q.focus();
+      });
+      el.expandBtn.addEventListener("click", () => {
+        state.expanded = !state.expanded;
+        el.results.querySelectorAll("details").forEach((d) => (d.open = state.expanded));
+        el.expandBtn.textContent = state.expanded ? "收起说明" : "展开说明";
+      });
+      el.onlyReco.addEventListener("change", () => {
+        state.onlyReco = el.onlyReco.checked;
+        render();
+      });
+      el.showKeyNames.addEventListener("change", () => {
+        state.showKeyNames = el.showKeyNames.checked;
+        render();
+      });
+      el.groupByCategory.addEventListener("change", () => {
+        state.groupByCategory = el.groupByCategory.checked;
+        render();
+      });
+      el.sortByTag.addEventListener("change", () => {
+        state.sortByTag = el.sortByTag.checked;
+        render();
+      });
+      el.categorySelect.addEventListener("change", () => {
+        state.category = el.categorySelect.value || "all";
+        render();
+      });
+      el.tagFilterSelect.addEventListener("change", () => {
+        state.tagFilter = el.tagFilterSelect.value || "all";
+        render();
+      });
+      el.resetTagsBtn.addEventListener("click", () => {
+        const ok = window.confirm("确认把所有快捷键的学习标签重置为“待学习”？");
+        if (!ok) return;
+        resetAllTags();
+        render();
+        showToast("已重置：全部为待学习");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const target = e.target;
+        const isTypingTarget =
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable);
+
+        if (!isTypingTarget && e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          el.q.focus();
+          return;
+        }
+
+        if (e.key === "Escape") {
+          if (document.activeElement === el.q && el.q.value) {
+            el.clearBtn.click();
+          }
+        }
+      });
+
+      document.getElementById("toTop").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      render();
+    </script>
+  </body>
+</html>
