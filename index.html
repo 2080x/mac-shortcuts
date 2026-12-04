@@ -1,60 +1,167 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="system">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>macOS 快捷键学习清单（可打标签）</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("macShortcutTheme.v1");
+          if (t === "dark" || t === "light" || t === "system") {
+            document.documentElement.setAttribute("data-theme", t);
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) {
+              meta.setAttribute("content", t === "system" ? "light dark" : t);
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
     <style>
       :root {
-        --bg: #0b0d12;
-        --card: #111522;
-        --cardHover: rgba(255, 255, 255, 0.03);
-        --surface: rgba(255, 255, 255, 0.035);
-        --muted: #8b93a8;
-        --text: #e9ecf6;
-        --accent: #7aa2ff;
-        --accent2: #5ce6b4;
-        --border: rgba(255, 255, 255, 0.09);
-        --borderStrong: rgba(255, 255, 255, 0.18);
-        --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-        --kbd: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
-        --kbdBorder: rgba(255, 255, 255, 0.16);
-        --kbdShadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        --danger: #ff6b6b;
-        --ok: #5ce6b4;
-        --warn: #ffd166;
+        /* 深空曜石暗色主题（默认） */
+        --bg: #07090f;
+        --bgGlow1: rgba(56, 114, 255, 0.22);
+        --bgGlow2: rgba(52, 211, 153, 0.14);
+        --bgGlow3: rgba(168, 85, 247, 0.14);
+        --topbarBg: rgba(11, 14, 22, 0.72);
+        --card: rgba(18, 22, 34, 0.72);
+        --cardSolid: #131826;
+        --cardHover: rgba(255, 255, 255, 0.055);
+        --surface: rgba(255, 255, 255, 0.048);
+        --surfaceStrong: rgba(255, 255, 255, 0.085);
+        --muted: #94a0b8;
+        --text: #f1f5ff;
+        --accent: #60a5fa;
+        --accentStrong: #3b82f6;
+        --accent2: #34d399;
+        --border: rgba(255, 255, 255, 0.1);
+        --borderStrong: rgba(255, 255, 255, 0.2);
+        --glassHighlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        --shadow: 0 18px 46px rgba(0, 0, 0, 0.44);
+        --shadowSoft: 0 8px 24px rgba(0, 0, 0, 0.28);
+        --kbd: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+        --kbdBorder: rgba(255, 255, 255, 0.18);
+        --kbdShadow: 0 2px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        --danger: #fb7185;
+        --ok: #34d399;
+        --warn: #fbbf24;
         --custom: #c084fc;
-        --focusRing: 0 0 0 3px rgba(122, 162, 255, 0.32);
-        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b93a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-        --radius: 14px;
-        --radiusSm: 10px;
-        --container: 1100px;
+        --focusRing: 0 0 0 3px rgba(96, 165, 250, 0.34);
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a0b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+        /* MacBook 模拟键盘（深空灰阳极铝） */
+        --kbChassis: linear-gradient(180deg, #272b36 0%, #1b1f29 52%, #151922 100%);
+        --kbChassisBorder: rgba(255, 255, 255, 0.14);
+        --kbChassisShadow: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+        --kbWell: #0c0e14;
+        --kbWellBorder: rgba(255, 255, 255, 0.06);
+        --keyBg: linear-gradient(180deg, #232836 0%, #191d28 100%);
+        --keyHoverBg: linear-gradient(180deg, #2c3345 0%, #212736 100%);
+        --keyBorder: rgba(255, 255, 255, 0.11);
+        --keyText: #eef2ff;
+        --keySubText: #7f8ba5;
+        --keyShadow: 0 3px 0 #090b10, 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        --keyActiveShadow: 0 1px 0 #090b10, inset 0 1px 3px rgba(0, 0, 0, 0.45);
+
+        --radius: 16px;
+        --radiusSm: 11px;
+        --container: 1120px;
       }
 
       @media (prefers-color-scheme: light) {
-        :root {
-          --bg: #f5f7fb;
-          --card: #ffffff;
-          --cardHover: rgba(47, 107, 255, 0.035);
-          --surface: rgba(15, 25, 55, 0.03);
-          --muted: #5b647a;
+        :root[data-theme="system"] {
+          --bg: #f1f4fa;
+          --bgGlow1: rgba(59, 130, 246, 0.16);
+          --bgGlow2: rgba(16, 185, 129, 0.12);
+          --bgGlow3: rgba(139, 92, 246, 0.11);
+          --topbarBg: rgba(246, 248, 253, 0.78);
+          --card: rgba(255, 255, 255, 0.78);
+          --cardSolid: #ffffff;
+          --cardHover: rgba(47, 107, 255, 0.045);
+          --surface: rgba(15, 23, 42, 0.04);
+          --surfaceStrong: rgba(15, 23, 42, 0.075);
+          --muted: #58637a;
           --text: #0f172a;
-          --accent: #2f6bff;
-          --accent2: #0ea96f;
-          --border: rgba(15, 25, 55, 0.11);
-          --borderStrong: rgba(15, 25, 55, 0.22);
-          --shadow: 0 10px 30px rgba(15, 25, 55, 0.08);
-          --kbd: linear-gradient(180deg, #ffffff, #eef1f7);
-          --kbdBorder: rgba(15, 25, 55, 0.18);
-          --kbdShadow: 0 2px 0 rgba(15, 25, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          --accent: #2563eb;
+          --accentStrong: #1d4ed8;
+          --accent2: #059669;
+          --border: rgba(15, 23, 42, 0.1);
+          --borderStrong: rgba(15, 23, 42, 0.2);
+          --glassHighlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+          --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+          --shadowSoft: 0 6px 18px rgba(15, 23, 42, 0.06);
+          --kbd: linear-gradient(180deg, #ffffff 0%, #eef2f9 100%);
+          --kbdBorder: rgba(15, 23, 42, 0.16);
+          --kbdShadow: 0 2px 0 rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
           --danger: #e11d48;
-          --ok: #0ea96f;
+          --ok: #059669;
           --warn: #d97706;
           --custom: #7c3aed;
-          --focusRing: 0 0 0 3px rgba(47, 107, 255, 0.22);
-          --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b647a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+          --focusRing: 0 0 0 3px rgba(37, 99, 235, 0.22);
+          --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2358637a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+          /* 银白阳极铝 MacBook 底盘 */
+          --kbChassis: linear-gradient(180deg, #e7ebf3 0%, #d8dee9 55%, #cdd5e3 100%);
+          --kbChassisBorder: rgba(15, 23, 42, 0.14);
+          --kbChassisShadow: 0 18px 42px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+          --kbWell: #171a22;
+          --kbWellBorder: rgba(255, 255, 255, 0.45);
+          --keyBg: linear-gradient(180deg, #272c38 0%, #1d212b 100%);
+          --keyHoverBg: linear-gradient(180deg, #323949 0%, #262b38 100%);
+          --keyBorder: rgba(255, 255, 255, 0.12);
+          --keyText: #f8fafc;
+          --keySubText: #9aa5bc;
+          --keyShadow: 0 3px 0 #0c0e13, 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          --keyActiveShadow: 0 1px 0 #0c0e13, inset 0 1px 3px rgba(0, 0, 0, 0.45);
         }
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f1f4fa;
+        --bgGlow1: rgba(59, 130, 246, 0.16);
+        --bgGlow2: rgba(16, 185, 129, 0.12);
+        --bgGlow3: rgba(139, 92, 246, 0.11);
+        --topbarBg: rgba(246, 248, 253, 0.78);
+        --card: rgba(255, 255, 255, 0.78);
+        --cardSolid: #ffffff;
+        --cardHover: rgba(47, 107, 255, 0.045);
+        --surface: rgba(15, 23, 42, 0.04);
+        --surfaceStrong: rgba(15, 23, 42, 0.075);
+        --muted: #58637a;
+        --text: #0f172a;
+        --accent: #2563eb;
+        --accentStrong: #1d4ed8;
+        --accent2: #059669;
+        --border: rgba(15, 23, 42, 0.1);
+        --borderStrong: rgba(15, 23, 42, 0.2);
+        --glassHighlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        --shadow: 0 14px 36px rgba(15, 23, 42, 0.09);
+        --shadowSoft: 0 6px 18px rgba(15, 23, 42, 0.06);
+        --kbd: linear-gradient(180deg, #ffffff 0%, #eef2f9 100%);
+        --kbdBorder: rgba(15, 23, 42, 0.16);
+        --kbdShadow: 0 2px 0 rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        --danger: #e11d48;
+        --ok: #059669;
+        --warn: #d97706;
+        --custom: #7c3aed;
+        --focusRing: 0 0 0 3px rgba(37, 99, 235, 0.22);
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2358637a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+        --kbChassis: linear-gradient(180deg, #e7ebf3 0%, #d8dee9 55%, #cdd5e3 100%);
+        --kbChassisBorder: rgba(15, 23, 42, 0.14);
+        --kbChassisShadow: 0 18px 42px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.12);
+        --kbWell: #171a22;
+        --kbWellBorder: rgba(255, 255, 255, 0.45);
+        --keyBg: linear-gradient(180deg, #272c38 0%, #1d212b 100%);
+        --keyHoverBg: linear-gradient(180deg, #323949 0%, #262b38 100%);
+        --keyBorder: rgba(255, 255, 255, 0.12);
+        --keyText: #f8fafc;
+        --keySubText: #9aa5bc;
+        --keyShadow: 0 3px 0 #0c0e13, 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        --keyActiveShadow: 0 1px 0 #0c0e13, inset 0 1px 3px rgba(0, 0, 0, 0.45);
       }
 
       * {
@@ -63,18 +170,25 @@
 
       html,
       body {
-        height: 100%;
+        min-height: 100%;
       }
 
       body {
         margin: 0;
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC",
-          "Microsoft YaHei", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-        background: var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI",
+          "Microsoft YaHei", sans-serif;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(64% 46% at 14% -6%, var(--bgGlow1), transparent 72%),
+          radial-gradient(52% 40% at 88% 4%, var(--bgGlow2), transparent 70%),
+          radial-gradient(46% 42% at 54% 96%, var(--bgGlow3), transparent 74%);
+        background-attachment: fixed;
         color: var(--text);
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
       }
 
       a {
@@ -85,7 +199,7 @@
       .container {
         max-width: var(--container);
         margin: 0 auto;
-        padding: 20px 18px 48px;
+        padding: 18px 20px 56px;
       }
 
       .row {
@@ -95,25 +209,20 @@
         flex-wrap: wrap;
       }
 
-      /* --- 吸顶工具栏与学习进度 --- */
+      /* --- 吸顶玻璃工具栏 --- */
       .topbar {
         position: sticky;
         top: 0;
-        z-index: 20;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        background: rgba(11, 13, 18, 0.86);
+        z-index: 30;
+        backdrop-filter: blur(24px) saturate(165%);
+        -webkit-backdrop-filter: blur(24px) saturate(165%);
+        background: var(--topbarBg);
         border-bottom: 1px solid var(--border);
-      }
-
-      @media (prefers-color-scheme: light) {
-        .topbar {
-          background: rgba(245, 247, 251, 0.9);
-        }
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
       }
 
       .topbar .container {
-        padding: 12px 18px;
+        padding: 10px 20px 11px;
       }
 
       .topbarHeader {
@@ -125,32 +234,63 @@
       }
 
       .brandBlock {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+      }
+
+      .brandMark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--accentStrong), var(--accent2));
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--accentStrong) 36%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        flex-shrink: 0;
+      }
+
+      .brandText {
         min-width: 0;
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(19px, 2vw, 25px);
-        letter-spacing: -0.02em;
-        line-height: 1.25;
+        font-size: clamp(17px, 1.8vw, 21px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.22;
       }
 
       .sub {
         color: var(--muted);
-        font-size: 13px;
+        font-size: 12.5px;
       }
 
+      .topbarRight {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* --- 熟练度仪表 --- */
       .progressCard {
         display: flex;
         flex-direction: column;
-        gap: 5px;
-        min-width: 220px;
-        max-width: 320px;
-        flex: 0 1 280px;
-        padding: 8px 12px;
+        gap: 4px;
+        min-width: 196px;
+        padding: 6px 11px;
         border-radius: var(--radiusSm);
         background: var(--surface);
         border: 1px solid var(--border);
+        box-shadow: var(--glassHighlight);
       }
 
       .progressHeader {
@@ -158,21 +298,21 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 10px;
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
       }
 
       .progressHeader strong {
         color: var(--text);
-        font-weight: 600;
+        font-weight: 650;
         font-variant-numeric: tabular-nums;
       }
 
       .progressTrack {
         width: 100%;
-        height: 7px;
+        height: 6px;
         border-radius: 999px;
-        background: var(--border);
+        background: var(--surfaceStrong);
         overflow: hidden;
       }
 
@@ -181,13 +321,55 @@
         width: 0%;
         border-radius: 999px;
         background: linear-gradient(90deg, var(--accent), var(--accent2));
-        transition: width 0.28s ease;
+        transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
+      /* --- 三态主题分段开关 --- */
+      .themeSwitch {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--glassHighlight);
+        gap: 2px;
+      }
+
+      .themeBtn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 550;
+        cursor: pointer;
+        line-height: 1.25;
+        transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .themeBtn:hover {
+        color: var(--text);
+      }
+
+      .themeBtn.active {
+        background: var(--cardSolid);
+        color: var(--text);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      }
+
+      .themeBtn:focus-visible {
+        outline: none;
+        box-shadow: var(--focusRing);
+      }
+
+      /* --- 工具栏与表单 --- */
       .toolbar {
-        margin-top: 10px;
+        margin-top: 9px;
         display: grid;
-        grid-template-columns: minmax(220px, 1fr) 168px 156px auto auto auto;
+        grid-template-columns: minmax(220px, 1fr) 164px 148px auto auto auto;
         gap: 8px;
         align-items: center;
       }
@@ -202,30 +384,49 @@
         }
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 640px) {
+        .topbar .container {
+          padding: 10px 14px;
+        }
+
+        .container {
+          padding: 14px 14px 48px;
+        }
+
+        .topbarRight {
+          width: 100%;
+          justify-content: space-between;
+        }
+
         .progressCard {
-          max-width: none;
-          flex: 1 1 100%;
+          flex: 1 1 170px;
+          min-width: 0;
         }
 
         .toolbar {
-          grid-template-columns: 1fr;
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .toolbar #clearBtn,
+        .toolbar #expandBtn,
+        .toolbar #resetTagsBtn {
+          padding: 8px 10px;
         }
       }
 
-      /* --- 表单与按钮控件 --- */
       .field,
       select.field {
         width: 100%;
         border: 1px solid var(--border);
         background-color: var(--card);
         color: var(--text);
-        padding: 9px 12px;
+        padding: 8px 12px;
         border-radius: var(--radiusSm);
         font-size: 13.5px;
         line-height: 1.4;
         outline: none;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        box-shadow: var(--glassHighlight);
+        transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
       }
 
       .field::placeholder {
@@ -246,7 +447,7 @@
       select.field {
         appearance: none;
         -webkit-appearance: none;
-        padding-right: 34px;
+        padding-right: 32px;
         background-image: var(--chevron);
         background-repeat: no-repeat;
         background-position: right 10px center;
@@ -255,7 +456,7 @@
       }
 
       select option {
-        background: var(--card);
+        background: var(--cardSolid);
         color: var(--text);
       }
 
@@ -263,12 +464,13 @@
         border: 1px solid var(--border);
         background: var(--card);
         color: var(--text);
-        padding: 9px 12px;
+        padding: 8px 12px;
         border-radius: var(--radiusSm);
         cursor: pointer;
-        transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: var(--glassHighlight);
+        transition: transform 0.1s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 550;
         line-height: 1.4;
         user-select: none;
         white-space: nowrap;
@@ -276,7 +478,7 @@
 
       .btn:hover:not(:disabled) {
         border-color: var(--borderStrong);
-        background: var(--cardHover);
+        background: var(--surfaceStrong);
       }
 
       .btn:active:not(:disabled) {
@@ -296,20 +498,26 @@
 
       .btn.primary {
         border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-        background: color-mix(in srgb, var(--accent) 16%, var(--card));
+        background: color-mix(in srgb, var(--accent) 18%, var(--card));
         color: var(--text);
       }
 
       .btn.primary:hover:not(:disabled) {
         border-color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 24%, var(--card));
+        background: color-mix(in srgb, var(--accent) 28%, var(--card));
+      }
+
+      .btn.sm {
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 999px;
       }
 
       .togglesRow {
-        margin-top: 9px;
+        margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
-        gap: 10px 16px;
+        gap: 8px 16px;
         align-items: center;
         justify-content: space-between;
       }
@@ -326,7 +534,7 @@
         align-items: center;
         gap: 6px;
         color: var(--muted);
-        font-size: 13px;
+        font-size: 12.5px;
         user-select: none;
         cursor: pointer;
         transition: color 0.15s ease;
@@ -342,38 +550,572 @@
         margin: 0;
       }
 
-      label.toggle input:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-
       .stats {
         color: var(--muted);
-        font-size: 12.5px;
+        font-size: 12px;
         font-variant-numeric: tabular-nums;
+      }
+
+      /* --- 交互式 MacBook 模拟键盘模块 --- */
+      .kbSection {
+        margin-top: 6px;
+        background: var(--card);
+        backdrop-filter: blur(22px) saturate(155%);
+        -webkit-backdrop-filter: blur(22px) saturate(155%);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow), var(--glassHighlight);
+        overflow: hidden;
+        transition: border-color 0.2s ease;
+      }
+
+      .kbHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .kbSection.is-collapsed .kbHeader {
+        border-bottom: none;
+      }
+
+      .kbHeaderLeft {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+
+      .trafficLights {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .trafficLights span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .trafficLights .tl-red {
+        background: #ff5f57;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+      }
+
+      .trafficLights .tl-yellow {
+        background: #febc2e;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+      }
+
+      .trafficLights .tl-green {
+        background: #28c840;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+      }
+
+      .kbTitle {
+        font-size: 13.5px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+
+      .kbModeBadge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+      }
+
+      .kbModeBadge[data-mode="demo"] {
+        border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+      }
+
+      .kbModeBadge[data-mode="live"] {
+        border-color: color-mix(in srgb, var(--accent2) 55%, var(--border));
+        background: color-mix(in srgb, var(--accent2) 16%, transparent);
+        color: var(--accent2);
+      }
+
+      .kbModeBadge[data-mode="filter"] {
+        border-color: color-mix(in srgb, var(--custom) 55%, var(--border));
+        background: color-mix(in srgb, var(--custom) 16%, transparent);
+        color: var(--custom);
+      }
+
+      .kbHeaderActions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .kbHud {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        min-height: 46px;
+        flex-wrap: wrap;
+      }
+
+      .kbHudInfo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .kbHudTitle {
+        font-size: 13.5px;
+        font-weight: 650;
+        color: var(--text);
+      }
+
+      .kbHudDesc {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .kbHudSteps {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .stepPill {
+        border: 1px solid var(--border);
+        background: var(--cardSolid);
+        color: var(--muted);
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 550;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .stepPill:hover {
+        color: var(--text);
+        border-color: var(--borderStrong);
+      }
+
+      .stepPill.active {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 18%, var(--cardSolid));
+        color: var(--text);
+      }
+
+      .kbBody {
+        padding: 16px 18px 18px;
+      }
+
+      .kbSection.is-collapsed .kbHud,
+      .kbSection.is-collapsed .kbBody {
+        display: none;
+      }
+
+      .kbScrollWrap {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .kbChassis {
+        min-width: 720px;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 14px 16px 16px;
+        border-radius: 18px;
+        background: var(--kbChassis);
+        border: 1px solid var(--kbChassisBorder);
+        box-shadow: var(--kbChassisShadow);
+      }
+
+      .kbWell {
+        padding: 8px;
+        border-radius: 11px;
+        background: var(--kbWell);
+        border: 1px solid var(--kbWellBorder);
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .kbRow {
+        display: flex;
+        gap: 5px;
+        width: 100%;
+      }
+
+      .kbKey {
+        position: relative;
+        flex: var(--u, 1) 1 0%;
+        height: 44px;
+        border-radius: 7px;
+        border: 1px solid var(--keyBorder);
+        background: var(--keyBg);
+        color: var(--keyText);
+        box-shadow: var(--keyShadow);
+        padding: 4px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        cursor: pointer;
+        user-select: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+        transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+        min-width: 0;
+        outline: none;
+      }
+
+      .kbRow.row-fn .kbKey {
+        height: 31px;
+        border-radius: 6px;
+      }
+
+      .kbKey:hover:not(.is-power) {
+        background: var(--keyHoverBg);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .kbKey:active:not(.is-power) {
+        transform: translateY(2px);
+        box-shadow: var(--keyActiveShadow);
+      }
+
+      .kbKey:focus-visible {
+        border-color: var(--accent);
+        box-shadow: var(--focusRing);
+      }
+
+      .kbKey.is-power {
+        cursor: default;
+        opacity: 0.78;
+      }
+
+      .kbKey .keyTop {
+        font-size: 9.5px;
+        line-height: 1;
+        color: var(--keySubText);
+        font-weight: 500;
+      }
+
+      .kbKey .keyMain {
+        font-size: 13px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .kbRow.row-fn .kbKey .keyMain {
+        font-size: 10.5px;
+        font-weight: 600;
+      }
+
+      .kbKey .keySub {
+        font-size: 9px;
+        line-height: 1;
+        color: var(--keySubText);
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .kbKey.align-left {
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 5px 7px;
+      }
+
+      .kbKey.align-right {
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 5px 7px;
+      }
+
+      .kbKey.is-mod {
+        justify-content: space-between;
+        padding: 4px 6px;
+      }
+
+      .kbKey.is-mod .keyMain {
+        font-size: 13px;
+        align-self: flex-end;
+      }
+
+      .kbKey.is-mod.mod-left .keyMain {
+        align-self: flex-start;
+      }
+
+      .kbKey.is-mod .keySub {
+        font-size: 8.5px;
+        align-self: flex-start;
+      }
+
+      .kbKey.is-mod.mod-right .keySub {
+        align-self: flex-end;
+      }
+
+      /* 倒 T 方向键簇 */
+      .kbArrowCluster {
+        flex: 3.15 1 0%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 1fr 1fr;
+        gap: 3px 5px;
+        height: 44px;
+      }
+
+      .kbArrowCluster .kbKey {
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        border-radius: 5px;
+      }
+
+      .kbArrowCluster .kbKey .keyMain {
+        font-size: 11px;
+      }
+
+      .kbArrowCluster .arrow-up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .kbArrowCluster .arrow-left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .kbArrowCluster .arrow-down {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .kbArrowCluster .arrow-right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+
+      /* 键帽三态高亮与下陷动效 */
+      .kbKey.is-demo {
+        background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        border-color: #93c5fd;
+        color: #ffffff;
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #1e3a8a, 0 0 18px rgba(59, 130, 246, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .kbKey.is-demo .keyTop,
+      .kbKey.is-demo .keySub {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .kbKey.is-selected {
+        background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+        border-color: #ddd6fe;
+        color: #ffffff;
+        box-shadow: 0 2px 0 #4c1d95, 0 0 16px rgba(139, 92, 246, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+
+      .kbKey.is-selected .keyTop,
+      .kbKey.is-selected .keySub {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .kbKey.is-live {
+        background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+        border-color: #a7f3d0;
+        color: #ffffff;
+        transform: translateY(2.5px);
+        box-shadow: 0 0 0 #064e3b, 0 0 20px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .kbKey.is-live .keyTop,
+      .kbKey.is-live .keySub {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .kbLegendRow {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .kbLegendDots {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .kbLegendItem {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .kbLegendDot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .kbLegendDot.demo {
+        background: #3b82f6;
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+      }
+
+      .kbLegendDot.live {
+        background: #10b981;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+      }
+
+      .kbLegendDot.filter {
+        background: #8b5cf6;
+        box-shadow: 0 0 8px rgba(139, 92, 246, 0.7);
+      }
+
+      /* --- 横向分类快捷胶囊 --- */
+      .catChipsWrap {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 2px 6px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .catChip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 550;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: var(--glassHighlight);
+        transition: all 0.16s ease;
+      }
+
+      .catChip:hover {
+        color: var(--text);
+        border-color: var(--borderStrong);
+        transform: translateY(-1px);
+      }
+
+      .catChip.active {
+        border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--accent) 24%, var(--cardSolid)),
+          color-mix(in srgb, var(--accent2) 14%, var(--cardSolid))
+        );
+        color: var(--text);
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 22%, transparent), var(--glassHighlight);
+      }
+
+      .catChip:focus-visible {
+        outline: none;
+        box-shadow: var(--focusRing);
+      }
+
+      .catChipCount {
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 999px;
+        background: var(--surfaceStrong);
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .catChip.active .catChipCount {
+        background: color-mix(in srgb, var(--accent) 24%, transparent);
+        color: var(--text);
       }
 
       /* --- 主内容与折叠面板 --- */
       main {
-        margin-top: 6px;
+        margin-top: 4px;
+      }
+
+      .panelGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      @media (max-width: 780px) {
+        .panelGrid {
+          grid-template-columns: 1fr;
+        }
       }
 
       .panel {
-        margin-top: 12px;
         background: var(--card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 10px 14px;
+        padding: 11px 15px;
+        box-shadow: var(--shadowSoft), var(--glassHighlight);
       }
 
       .panel > summary {
         cursor: pointer;
-        color: color-mix(in srgb, var(--muted) 70%, var(--text));
+        color: color-mix(in srgb, var(--muted) 45%, var(--text));
         list-style: none;
         user-select: none;
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 600;
         border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
       }
 
       .panel > summary:focus-visible {
@@ -385,7 +1127,7 @@
         display: none;
       }
 
-      /* --- 快捷键按键与徽章 --- */
+      /* --- 快捷键 3D 键帽与徽章 --- */
       .combo {
         display: inline-flex;
         align-items: center;
@@ -397,16 +1139,16 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 28px;
-        padding: 5px 8px;
+        min-width: 29px;
+        padding: 5px 9px;
         border-radius: 8px;
         border: 1px solid var(--kbdBorder);
         background: var(--kbd);
         box-shadow: var(--kbdShadow);
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-          "Liberation Mono", "Courier New", monospace;
+        font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
         font-size: 12.5px;
-        font-weight: 600;
+        font-weight: 650;
         line-height: 1.2;
         color: var(--text);
       }
@@ -414,36 +1156,37 @@
       .badge {
         display: inline-flex;
         align-items: center;
-        font-size: 12px;
-        color: color-mix(in srgb, var(--muted) 68%, var(--text));
+        font-size: 11.5px;
+        color: color-mix(in srgb, var(--muted) 60%, var(--text));
         border: 1px solid var(--border);
         background: var(--surface);
-        padding: 3px 8px;
+        padding: 2px 9px;
         border-radius: 999px;
-        line-height: 1.4;
+        line-height: 1.45;
       }
 
       .badge.reco {
-        border-color: color-mix(in srgb, var(--accent2) 55%, var(--border));
-        background: color-mix(in srgb, var(--accent2) 14%, transparent);
-        color: color-mix(in srgb, var(--accent2) 78%, var(--text));
-        font-weight: 500;
+        border-color: color-mix(in srgb, var(--accent2) 50%, var(--border));
+        background: color-mix(in srgb, var(--accent2) 15%, transparent);
+        color: color-mix(in srgb, var(--accent2) 85%, var(--text));
+        font-weight: 600;
       }
 
       /* --- 分组标题与锚点 --- */
       .groupTitle {
-        margin-top: 18px;
+        margin-top: 22px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        scroll-margin-top: 170px;
+        scroll-margin-top: 175px;
       }
 
       .groupTitle h2 {
         margin: 0;
         font-size: 15.5px;
-        letter-spacing: -0.01em;
+        font-weight: 700;
+        letter-spacing: -0.015em;
         display: flex;
         align-items: baseline;
         gap: 6px;
@@ -454,7 +1197,7 @@
         color: var(--muted);
         font-size: 12px;
         border: 1px solid var(--border);
-        padding: 3px 9px;
+        padding: 2px 9px;
         border-radius: 999px;
         transition: color 0.15s ease, border-color 0.15s ease;
       }
@@ -464,45 +1207,57 @@
         border-color: var(--borderStrong);
       }
 
-      /* --- 清单列表与行样式 --- */
+      /* --- 现代卡片式清单 --- */
       .list {
         margin-top: 10px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        overflow: hidden;
-        box-shadow: var(--shadow);
-      }
-
-      .listHeader,
-      .itemMain {
-        display: grid;
-        grid-template-columns: 220px 1fr 236px;
-        gap: 14px;
-        align-items: center;
-        padding: 11px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
       }
 
       .listHeader {
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 230px 1fr 246px;
+        gap: 14px;
+        align-items: center;
+        padding: 4px 16px;
         color: var(--muted);
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
       }
 
       .item {
-        border-bottom: 1px solid var(--border);
-        transition: background-color 0.15s ease;
+        background: var(--card);
+        backdrop-filter: blur(18px) saturate(145%);
+        -webkit-backdrop-filter: blur(18px) saturate(145%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadowSoft), var(--glassHighlight);
+        transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.16s ease;
+        overflow: hidden;
       }
 
       .item:hover {
-        background: var(--cardHover);
+        border-color: color-mix(in srgb, var(--accent) 42%, var(--borderStrong));
+        transform: translateY(-1px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18), var(--glassHighlight);
       }
 
-      .item:last-child {
-        border-bottom: none;
+      .item.is-previewing {
+        border-color: color-mix(in srgb, var(--accent) 75%, var(--border));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+          0 12px 30px color-mix(in srgb, var(--accent) 18%, transparent),
+          var(--glassHighlight);
+      }
+
+      .itemMain {
+        display: grid;
+        grid-template-columns: 230px 1fr 246px;
+        gap: 14px;
+        align-items: center;
+        padding: 13px 16px;
+        cursor: pointer;
       }
 
       .itemTitle {
@@ -510,16 +1265,17 @@
         margin: 0;
         font-weight: 650;
         line-height: 1.35;
+        letter-spacing: -0.01em;
       }
 
       .itemOne {
-        margin: 3px 0 0;
+        margin: 4px 0 0;
         color: var(--muted);
         font-size: 13px;
       }
 
       .itemMetaRow {
-        margin-top: 7px;
+        margin-top: 8px;
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
@@ -530,11 +1286,11 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-size: 12px;
+        font-size: 11.5px;
         color: var(--muted);
         border: 1px solid var(--border);
         background: var(--surface);
-        padding: 3px 8px;
+        padding: 2px 9px;
         border-radius: 999px;
       }
 
@@ -553,7 +1309,7 @@
         gap: 7px;
         border: 1px solid var(--border);
         background: var(--surface);
-        padding: 5px 10px 5px 10px;
+        padding: 5px 10px;
         border-radius: 999px;
         transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       }
@@ -572,40 +1328,40 @@
       }
 
       .tagBox[data-tag-key="todo"] {
-        border-color: color-mix(in srgb, var(--warn) 42%, var(--border));
-        background: color-mix(in srgb, var(--warn) 11%, transparent);
+        border-color: color-mix(in srgb, var(--warn) 44%, var(--border));
+        background: color-mix(in srgb, var(--warn) 12%, transparent);
       }
       .tagBox[data-tag-key="todo"] .tagDot {
         background: var(--warn);
       }
 
       .tagBox[data-tag-key="new"] {
-        border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+        background: color-mix(in srgb, var(--accent) 13%, transparent);
       }
       .tagBox[data-tag-key="new"] .tagDot {
         background: var(--accent);
       }
 
       .tagBox[data-tag-key="weak"] {
-        border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
-        background: color-mix(in srgb, var(--danger) 12%, transparent);
+        border-color: color-mix(in srgb, var(--danger) 48%, var(--border));
+        background: color-mix(in srgb, var(--danger) 13%, transparent);
       }
       .tagBox[data-tag-key="weak"] .tagDot {
         background: var(--danger);
       }
 
       .tagBox[data-tag-key="strong"] {
-        border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
-        background: color-mix(in srgb, var(--ok) 12%, transparent);
+        border-color: color-mix(in srgb, var(--ok) 48%, var(--border));
+        background: color-mix(in srgb, var(--ok) 13%, transparent);
       }
       .tagBox[data-tag-key="strong"] .tagDot {
         background: var(--ok);
       }
 
       .tagBox[data-tag-key="custom"] {
-        border-color: color-mix(in srgb, var(--custom) 45%, var(--border));
-        background: color-mix(in srgb, var(--custom) 12%, transparent);
+        border-color: color-mix(in srgb, var(--custom) 48%, var(--border));
+        background: color-mix(in srgb, var(--custom) 13%, transparent);
       }
       .tagBox[data-tag-key="custom"] .tagDot {
         background: var(--custom);
@@ -623,8 +1379,8 @@
         padding: 1px 18px 1px 0;
         color: var(--text);
         outline: none;
-        font-size: 13px;
-        font-weight: 500;
+        font-size: 12.5px;
+        font-weight: 550;
         cursor: pointer;
       }
 
@@ -634,7 +1390,7 @@
         color: color-mix(in srgb, var(--muted) 65%, var(--text));
         list-style: none;
         user-select: none;
-        font-size: 13px;
+        font-size: 12.5px;
       }
 
       details > summary::-webkit-details-marker {
@@ -654,8 +1410,8 @@
 
       .detail {
         margin-top: 8px;
-        color: color-mix(in srgb, var(--muted) 55%, var(--text));
-        font-size: 13.5px;
+        color: color-mix(in srgb, var(--muted) 50%, var(--text));
+        font-size: 13px;
       }
 
       .detail p {
@@ -674,7 +1430,8 @@
       .item details {
         margin: 0;
         border-top: 1px dashed var(--border);
-        padding: 8px 14px 10px;
+        background: color-mix(in srgb, var(--surface) 65%, transparent);
+        padding: 8px 16px 10px;
       }
 
       .item details > summary:focus-visible {
@@ -697,7 +1454,7 @@
 
         .itemRight {
           justify-content: space-between;
-          padding-top: 4px;
+          padding-top: 8px;
           border-top: 1px solid var(--border);
         }
 
@@ -709,10 +1466,13 @@
       /* --- 分页控件 --- */
       .pagination {
         margin-top: 18px;
-        padding: 12px 14px;
+        padding: 12px 16px;
         background: var(--card);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border: 1px solid var(--border);
         border-radius: var(--radius);
+        box-shadow: var(--shadowSoft), var(--glassHighlight);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -760,11 +1520,11 @@
         align-items: center;
         justify-content: center;
         border: 1px solid var(--border);
-        background: transparent;
+        background: var(--surface);
         color: var(--text);
         border-radius: var(--radiusSm);
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 550;
         font-variant-numeric: tabular-nums;
         cursor: pointer;
         user-select: none;
@@ -773,7 +1533,7 @@
 
       .pageBtn:hover:not(:disabled):not(.active) {
         border-color: var(--borderStrong);
-        background: var(--cardHover);
+        background: var(--surfaceStrong);
       }
 
       .pageBtn:focus-visible {
@@ -784,7 +1544,7 @@
 
       .pageBtn.active {
         border-color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 22%, var(--card));
+        background: color-mix(in srgb, var(--accent) 22%, var(--cardSolid));
         color: var(--text);
         font-weight: 650;
       }
@@ -820,20 +1580,22 @@
       .toast {
         position: fixed;
         left: 50%;
-        bottom: 18px;
+        bottom: 20px;
         transform: translateX(-50%);
-        background: color-mix(in srgb, var(--card) 94%, transparent);
+        background: color-mix(in srgb, var(--cardSolid) 92%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border: 1px solid var(--borderStrong);
         border-radius: 999px;
-        padding: 10px 14px;
+        padding: 10px 16px;
         box-shadow: var(--shadow);
         color: var(--text);
         font-size: 13px;
         display: none;
         gap: 10px;
         align-items: center;
-        max-width: calc(100vw - 20px);
-        z-index: 50;
+        max-width: calc(100vw - 24px);
+        z-index: 60;
       }
 
       .toast.show {
@@ -850,16 +1612,20 @@
       .empty {
         margin-top: 14px;
         color: var(--muted);
-        background: color-mix(in srgb, var(--card) 70%, transparent);
-        border: 1px dashed var(--border);
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px dashed var(--borderStrong);
         border-radius: var(--radius);
-        padding: 18px 16px;
+        padding: 22px 18px;
         text-align: center;
         font-size: 13.5px;
       }
 
       .footer {
-        margin-top: 28px;
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
         color: var(--muted);
         font-size: 13px;
       }
@@ -868,14 +1634,16 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 10px;
+        margin-top: 12px;
       }
 
       .footer .links a {
         color: var(--muted);
         border: 1px solid var(--border);
-        padding: 7px 11px;
+        background: var(--card);
+        padding: 6px 12px;
         border-radius: 999px;
+        font-size: 12.5px;
         transition: color 0.15s ease, border-color 0.15s ease;
       }
 
@@ -885,119 +1653,248 @@
       }
     </style>
   </head>
-	  <body id="top">
-	    <div class="topbar">
-	      <div class="container">
-	        <div class="topbarHeader">
-	          <div class="brandBlock">
-	            <h1>macOS 快捷键学习清单</h1>
-	            <div class="sub">
-	              给每个快捷键打标签：待学习 / 陌生 / 不熟练 / 熟练（可自定义）
-	            </div>
-	          </div>
-	          <div class="progressCard" aria-label="学习熟练度">
-	            <div class="progressHeader">
-	              <span>熟练进度</span>
-	              <strong id="progressText">0 / 0（0%）</strong>
-	            </div>
-	            <div
-	              class="progressTrack"
-	              id="progressTrack"
-	              role="progressbar"
-	              aria-label="学习熟练度百分比"
-	              aria-valuemin="0"
-	              aria-valuemax="100"
-	              aria-valuenow="0"
-	            >
-	              <div class="progressFill" id="progressFill"></div>
-	            </div>
-	          </div>
-	        </div>
+  <body id="top">
+    <div class="topbar">
+      <div class="container">
+        <div class="topbarHeader">
+          <div class="brandBlock">
+            <div class="brandMark" aria-hidden="true">⌘</div>
+            <div class="brandText">
+              <h1>macOS 快捷键学习清单</h1>
+              <div class="sub">
+                交互式模拟键盘 · 熟练度标签 · 快速反查（按 / 搜索）
+              </div>
+            </div>
+          </div>
+          <div class="topbarRight">
+            <div class="progressCard" aria-label="学习熟练度">
+              <div class="progressHeader">
+                <span>熟练进度</span>
+                <strong id="progressText">0 / 0（0%）</strong>
+              </div>
+              <div
+                class="progressTrack"
+                id="progressTrack"
+                role="progressbar"
+                aria-label="学习熟练度百分比"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="progressFill" id="progressFill"></div>
+              </div>
+            </div>
+            <div
+              class="themeSwitch"
+              id="themeSwitch"
+              role="group"
+              aria-label="外观主题切换"
+            >
+              <button
+                type="button"
+                class="themeBtn"
+                data-theme-value="system"
+                aria-pressed="true"
+                title="跟随系统外观"
+              >
+                自动
+              </button>
+              <button
+                type="button"
+                class="themeBtn"
+                data-theme-value="dark"
+                aria-pressed="false"
+                title="深色模式"
+              >
+                深色
+              </button>
+              <button
+                type="button"
+                class="themeBtn"
+                data-theme-value="light"
+                aria-pressed="false"
+                title="浅色模式"
+              >
+                浅色
+              </button>
+            </div>
+          </div>
+        </div>
 
-	        <div class="toolbar" role="region" aria-label="搜索与筛选">
-	          <input
-	            id="q"
-	            class="field"
-	            type="search"
-	            placeholder="搜索：例如「截图」「Finder」「无格式粘贴」「窗口切换」「强制退出」…（按 / 聚焦）"
-	            autocomplete="off"
-	          />
-	          <select id="categorySelect" class="field" aria-label="分类筛选"></select>
-	          <select id="tagFilterSelect" class="field" aria-label="标签筛选"></select>
-	          <button id="clearBtn" class="btn" type="button">清空</button>
-	          <button id="expandBtn" class="btn primary" type="button">
-	            展开说明
-	          </button>
-	          <button id="resetTagsBtn" class="btn" type="button" title="把全部快捷键的标签重置为“待学习”">
-	            重置标签
-	          </button>
-	        </div>
+        <div class="toolbar" role="region" aria-label="搜索与筛选">
+          <input
+            id="q"
+            class="field"
+            type="search"
+            placeholder="搜索：例如「截图」「Finder」「无格式粘贴」「窗口切换」「强制退出」…（按 / 聚焦）"
+            autocomplete="off"
+          />
+          <select id="categorySelect" class="field" aria-label="分类筛选"></select>
+          <select id="tagFilterSelect" class="field" aria-label="标签筛选"></select>
+          <button id="clearBtn" class="btn" type="button">清空</button>
+          <button id="expandBtn" class="btn primary" type="button">
+            展开说明
+          </button>
+          <button
+            id="resetTagsBtn"
+            class="btn"
+            type="button"
+            title="把全部快捷键的标签重置为“待学习”"
+          >
+            重置标签
+          </button>
+        </div>
 
-	        <div class="togglesRow">
-	          <div class="togglesGroup">
-	            <label class="toggle"
-	              ><input id="onlyReco" type="checkbox" />只看推荐</label
-	            >
-	            <label class="toggle"
-	              ><input id="showKeyNames" type="checkbox" />显示键名</label
-	            >
-	            <label class="toggle"
-	              ><input id="groupByCategory" type="checkbox" checked />按分类分组</label
-	            >
-	            <label class="toggle"
-	              ><input id="sortByTag" type="checkbox" checked />按标签排序</label
-	            >
-	          </div>
-	          <div class="stats" id="stats">—</div>
-	        </div>
-	      </div>
-	    </div>
+        <div class="togglesRow">
+          <div class="togglesGroup">
+            <label class="toggle"
+              ><input id="onlyReco" type="checkbox" />只看推荐</label
+            >
+            <label class="toggle"
+              ><input id="showKeyNames" type="checkbox" />显示键名</label
+            >
+            <label class="toggle"
+              ><input id="groupByCategory" type="checkbox" checked />按分类分组</label
+            >
+            <label class="toggle"
+              ><input id="sortByTag" type="checkbox" checked />按标签排序</label
+            >
+          </div>
+          <div class="stats" id="stats">—</div>
+        </div>
+      </div>
+    </div>
 
-	    <div class="container">
-	      <main>
-	        <details class="panel" id="powerTipsPanel">
-	          <summary>特别好用（可展开）</summary>
-	          <div id="powerTips" style="margin-top: 10px"></div>
-	        </details>
+    <div class="container">
+      <main>
+        <section
+          class="kbSection"
+          id="keyboardSection"
+          aria-label="交互式 MacBook 模拟键盘"
+        >
+          <div class="kbHeader">
+            <div class="kbHeaderLeft">
+              <div class="trafficLights" aria-hidden="true">
+                <span class="tl-red"></span>
+                <span class="tl-yellow"></span>
+                <span class="tl-green"></span>
+              </div>
+              <span class="kbTitle">MacBook 模拟键盘</span>
+              <span class="kbModeBadge" id="kbModeBadge" data-mode="idle">
+                交互演示
+              </span>
+            </div>
+            <div class="kbHeaderActions">
+              <button
+                type="button"
+                class="btn sm"
+                id="clearKeysBtn"
+                style="display: none"
+              >
+                清空键位筛选
+              </button>
+              <button
+                type="button"
+                class="btn sm"
+                id="toggleKbBtn"
+                aria-expanded="true"
+                aria-controls="kbBody"
+              >
+                收起键盘
+              </button>
+            </div>
+          </div>
 
-	        <details class="panel" id="legendPanel">
-	          <summary>键位符号速记（可展开）</summary>
-	          <div class="row" style="margin-top: 10px; flex-wrap: wrap">
-	            <span class="catPill"><kbd>⌘</kbd> Command</span>
-	            <span class="catPill"><kbd>⌥</kbd> Option</span>
-	            <span class="catPill"><kbd>⌃</kbd> Control</span>
-	            <span class="catPill"><kbd>⇧</kbd> Shift</span>
-	            <span class="catPill"><kbd>⎋</kbd> Esc</span>
-	            <span class="catPill"><kbd>␣</kbd> 空格</span>
-	            <span class="catPill"><kbd>⇥</kbd> Tab</span>
-	            <span class="catPill"><kbd>↑↓←→</kbd> 方向键</span>
-	          </div>
-	        </details>
+          <div class="kbHud" id="kbHud" aria-live="polite">
+            <div class="kbHudInfo" id="kbHudInfo">
+              <span class="kbHudDesc">
+                悬停或点击下方快捷键演示键位 · 敲击实体键盘实时同步 · 点击模拟键帽反查快捷键
+              </span>
+            </div>
+            <div class="kbHudSteps" id="kbHudSteps"></div>
+          </div>
 
-	        <div class="groupTitle" id="shortcutsTitle">
-	          <h2>学习清单</h2>
-	          <a class="anchor" href="#shortcutsTitle">#</a>
-	        </div>
-	        <div id="results"></div>
-	        <div id="empty" class="empty" style="display: none">
-	          没有匹配的快捷键。可以试试：把关键词换成更通用的词（例如「复制」「截图」），或把「分类/标签」切回“全部”，再取消「只看推荐」。
-	        </div>
-	        <nav id="pagination" class="pagination" aria-label="分页导航"></nav>
-	      </main>
+          <div class="kbBody" id="kbBody">
+            <div class="kbScrollWrap">
+              <div class="kbChassis">
+                <div
+                  class="kbWell"
+                  id="virtualKeyboard"
+                  role="group"
+                  aria-label="MacBook ANSI 模拟键盘按键"
+                ></div>
+              </div>
+            </div>
+            <div class="kbLegendRow">
+              <div class="kbLegendDots">
+                <span class="kbLegendItem">
+                  <span class="kbLegendDot demo" aria-hidden="true"></span>列表演示
+                </span>
+                <span class="kbLegendItem">
+                  <span class="kbLegendDot live" aria-hidden="true"></span>实体键盘同步
+                </span>
+                <span class="kbLegendItem">
+                  <span class="kbLegendDot filter" aria-hidden="true"></span>点击键帽反查（支持多键叠加）
+                </span>
+              </div>
+              <span id="kbSelectedSummary">未选择筛选键位</span>
+            </div>
+          </div>
+        </section>
 
-	      <div class="footer">
-	        <div>
-	          备注：不同 macOS 版本或 App 可能会重写快捷键；如果发现冲突/不生效，建议到
-	          <span class="badge">系统设置</span> →
-	          <span class="badge">键盘</span> →
-	          <span class="badge">键盘快捷键</span>检查/自定义。
-	        </div>
-	        <div class="links">
-	          <a href="#powerTipsPanel">回到「特别好用」</a>
-	          <a href="#shortcutsTitle">回到「学习清单」</a>
-	          <a href="#top" id="toTop">回到顶部</a>
-	        </div>
-	      </div>
+        <div
+          class="catChipsWrap"
+          id="categoryChips"
+          role="tablist"
+          aria-label="快捷分类导航"
+        ></div>
+
+        <div class="panelGrid">
+          <details class="panel" id="powerTipsPanel">
+            <summary>特别好用（可展开）</summary>
+            <div id="powerTips" style="margin-top: 10px"></div>
+          </details>
+
+          <details class="panel" id="legendPanel">
+            <summary>键位符号速记（可展开）</summary>
+            <div class="row" style="margin-top: 10px; flex-wrap: wrap">
+              <span class="catPill"><kbd>⌘</kbd> Command</span>
+              <span class="catPill"><kbd>⌥</kbd> Option</span>
+              <span class="catPill"><kbd>⌃</kbd> Control</span>
+              <span class="catPill"><kbd>⇧</kbd> Shift</span>
+              <span class="catPill"><kbd>⎋</kbd> Esc</span>
+              <span class="catPill"><kbd>␣</kbd> 空格</span>
+              <span class="catPill"><kbd>⇥</kbd> Tab</span>
+              <span class="catPill"><kbd>↑↓←→</kbd> 方向键</span>
+            </div>
+          </details>
+        </div>
+
+        <div class="groupTitle" id="shortcutsTitle">
+          <h2>学习清单</h2>
+          <a class="anchor" href="#shortcutsTitle">#</a>
+        </div>
+        <div id="results"></div>
+        <div id="empty" class="empty" style="display: none">
+          没有匹配的快捷键。可以试试：把关键词换成更通用的词（例如「复制」「截图」），点击「清空键位筛选」，或把「分类/标签」切回“全部”再取消「只看推荐」。
+        </div>
+        <nav id="pagination" class="pagination" aria-label="分页导航"></nav>
+      </main>
+
+      <div class="footer">
+        <div>
+          备注：不同 macOS 版本或 App 可能会重写快捷键；如果发现冲突/不生效，建议到
+          <span class="badge">系统设置</span> →
+          <span class="badge">键盘</span> →
+          <span class="badge">键盘快捷键</span>检查/自定义。
+        </div>
+        <div class="links">
+          <a href="#keyboardSection">回到「模拟键盘」</a>
+          <a href="#powerTipsPanel">回到「特别好用」</a>
+          <a href="#shortcutsTitle">回到「学习清单」</a>
+          <a href="#top" id="toTop">回到顶部</a>
+        </div>
+      </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite">
@@ -2410,8 +3307,306 @@
       const STORAGE_TAGS_KEY = "macShortcutLearningTags.v1";
       const STORAGE_CUSTOM_TAGS_KEY = "macShortcutCustomTags.v1";
       const STORAGE_PAGE_SIZE_KEY = "macShortcutPageSize.v1";
+      const STORAGE_THEME_KEY = "macShortcutTheme.v1";
+      const STORAGE_KB_COLLAPSED_KEY = "macShortcutKeyboardCollapsed.v1";
+      const THEME_OPTIONS = ["system", "dark", "light"];
       const PAGE_SIZE_OPTIONS = [10, 15, 20, 50, "all"];
       const DEFAULT_PAGE_SIZE = 15;
+
+      /* --- MacBook ANSI 6 行模拟键盘布局与键位映射 --- */
+      const KEYBOARD_LAYOUT = [
+        {
+          rowClass: "row-fn",
+          keys: [
+            { key: "⎋", main: "esc", sub: "⎋", u: 1.45, cls: "align-left" },
+            { key: "F1", main: "F1", u: 1 },
+            { key: "F2", main: "F2", u: 1 },
+            { key: "F3", main: "F3", u: 1 },
+            { key: "F4", main: "F4", u: 1 },
+            { key: "F5", main: "F5", u: 1 },
+            { key: "F6", main: "F6", u: 1 },
+            { key: "F7", main: "F7", u: 1 },
+            { key: "F8", main: "F8", u: 1 },
+            { key: "F9", main: "F9", u: 1 },
+            { key: "F10", main: "F10", u: 1 },
+            { key: "F11", main: "F11", u: 1 },
+            { key: "F12", main: "F12", u: 1 },
+            { key: "POWER", main: "⏻", u: 1, isPower: true },
+          ],
+        },
+        {
+          keys: [
+            { key: "`", top: "~", main: "`", u: 1 },
+            { key: "1", top: "!", main: "1", u: 1 },
+            { key: "2", top: "@", main: "2", u: 1 },
+            { key: "3", top: "#", main: "3", u: 1 },
+            { key: "4", top: "$", main: "4", u: 1 },
+            { key: "5", top: "%", main: "5", u: 1 },
+            { key: "6", top: "^", main: "6", u: 1 },
+            { key: "7", top: "&", main: "7", u: 1 },
+            { key: "8", top: "*", main: "8", u: 1 },
+            { key: "9", top: "(", main: "9", u: 1 },
+            { key: "0", top: ")", main: "0", u: 1 },
+            { key: "-", top: "_", main: "-", u: 1 },
+            { key: "=", top: "+", main: "=", u: 1 },
+            { key: "⌫", main: "⌫", sub: "delete", u: 1.65, cls: "align-right" },
+          ],
+        },
+        {
+          keys: [
+            { key: "⇥", main: "⇥", sub: "tab", u: 1.5, cls: "align-left" },
+            { key: "Q", main: "Q", u: 1 },
+            { key: "W", main: "W", u: 1 },
+            { key: "E", main: "E", u: 1 },
+            { key: "R", main: "R", u: 1 },
+            { key: "T", main: "T", u: 1 },
+            { key: "Y", main: "Y", u: 1 },
+            { key: "U", main: "U", u: 1 },
+            { key: "I", main: "I", u: 1 },
+            { key: "O", main: "O", u: 1 },
+            { key: "P", main: "P", u: 1 },
+            { key: "[", top: "{", main: "[", u: 1 },
+            { key: "]", top: "}", main: "]", u: 1 },
+            { key: "\\", top: "|", main: "\\", u: 1.15 },
+          ],
+        },
+        {
+          keys: [
+            { key: "⇪", main: "⇪", sub: "caps", u: 1.75, cls: "align-left" },
+            { key: "A", main: "A", u: 1 },
+            { key: "S", main: "S", u: 1 },
+            { key: "D", main: "D", u: 1 },
+            { key: "F", main: "F", u: 1 },
+            { key: "G", main: "G", u: 1 },
+            { key: "H", main: "H", u: 1 },
+            { key: "J", main: "J", u: 1 },
+            { key: "K", main: "K", u: 1 },
+            { key: "L", main: "L", u: 1 },
+            { key: ";", top: ":", main: ";", u: 1 },
+            { key: "'", top: '"', main: "'", u: 1 },
+            { key: "⏎", main: "⏎", sub: "return", u: 1.9, cls: "align-right" },
+          ],
+        },
+        {
+          keys: [
+            { key: "⇧", main: "⇧", sub: "shift", u: 2.3, cls: "align-left", side: "left" },
+            { key: "Z", main: "Z", u: 1 },
+            { key: "X", main: "X", u: 1 },
+            { key: "C", main: "C", u: 1 },
+            { key: "V", main: "V", u: 1 },
+            { key: "B", main: "B", u: 1 },
+            { key: "N", main: "N", u: 1 },
+            { key: "M", main: "M", u: 1 },
+            { key: ",", top: "<", main: ",", u: 1 },
+            { key: ".", top: ">", main: ".", u: 1 },
+            { key: "/", top: "?", main: "/", u: 1 },
+            { key: "⇧", main: "⇧", sub: "shift", u: 2.35, cls: "align-right", side: "right" },
+          ],
+        },
+        {
+          keys: [
+            { key: "fn", main: "fn", sub: "🌐", u: 1, cls: "is-mod mod-left" },
+            { key: "⌃", main: "⌃", sub: "control", u: 1, cls: "is-mod mod-left" },
+            { key: "⌥", main: "⌥", sub: "option", u: 1, cls: "is-mod mod-left", side: "left" },
+            { key: "⌘", main: "⌘", sub: "command", u: 1.3, cls: "is-mod mod-left", side: "left" },
+            { key: "␣", main: "␣", sub: "space", u: 5.2 },
+            { key: "⌘", main: "⌘", sub: "command", u: 1.3, cls: "is-mod mod-right", side: "right" },
+            { key: "⌥", main: "⌥", sub: "option", u: 1, cls: "is-mod mod-right", side: "right" },
+            { type: "arrows" },
+          ],
+        },
+      ];
+
+      const VALID_KEYBOARD_KEYS = new Set(["↑", "↓", "←", "→"]);
+      for (const row of KEYBOARD_LAYOUT) {
+        for (const k of row.keys) {
+          if (k.key && !k.isPower) VALID_KEYBOARD_KEYS.add(k.key);
+        }
+      }
+
+      const SYMBOL_TO_KEYS = {
+        "1/2/3/4": ["1", "2", "3", "4"],
+        "K / U": ["K", "U"],
+        "⇥ / ⇧⇥": ["⇥", "⇧"],
+        "[ / ]": ["[", "]"],
+        "+": ["="],
+        Fn: ["fn"],
+        fn: ["fn"],
+        "⏎": ["⏎"],
+        "⌫": ["⌫"],
+        "⎋": ["⎋"],
+        "␣": ["␣"],
+        F11: ["F11"],
+      };
+
+      const KEY_DISPLAY_LABEL = {
+        "⌘": "⌘ Command",
+        "⌥": "⌥ Option",
+        "⌃": "⌃ Control",
+        "⇧": "⇧ Shift",
+        "⎋": "⎋ Esc",
+        "⌫": "⌫ Delete",
+        "⏎": "⏎ Return",
+        "⇥": "⇥ Tab",
+        "␣": "␣ Space",
+        "⇪": "⇪ Caps",
+        fn: "Fn",
+        "=": "= / +",
+      };
+
+      function mapSymbolToKeys(sym) {
+        const s = String(sym || "").trim();
+        if (!s) return [];
+        if (Object.prototype.hasOwnProperty.call(SYMBOL_TO_KEYS, s)) {
+          return SYMBOL_TO_KEYS[s].slice();
+        }
+        if (VALID_KEYBOARD_KEYS.has(s)) return [s];
+        const upper = s.toUpperCase();
+        if (VALID_KEYBOARD_KEYS.has(upper)) return [upper];
+        return [];
+      }
+
+      function mapSymbolsToKeys(symbols) {
+        const out = [];
+        const seen = new Set();
+        for (const sym of symbols || []) {
+          for (const k of mapSymbolToKeys(sym)) {
+            if (!seen.has(k)) {
+              seen.add(k);
+              out.push(k);
+            }
+          }
+        }
+        return out;
+      }
+
+      function getShortcutKeySteps(item) {
+        if (item.combos && Array.isArray(item.combos) && item.combos.length) {
+          return item.combos.map((c) => mapSymbolsToKeys(c.symbols));
+        }
+        return [mapSymbolsToKeys(item.symbols)];
+      }
+
+      function getAllMappedKeys(item) {
+        const set = new Set();
+        for (const step of getShortcutKeySteps(item)) {
+          for (const k of step) set.add(k);
+        }
+        return set;
+      }
+
+      function mapKeyboardEventToKey(e) {
+        const code = e.code || "";
+        if (code.startsWith("Key") && code.length === 4) {
+          return code.slice(3).toUpperCase();
+        }
+        if (code.startsWith("Digit") && code.length === 6) {
+          return code.slice(5);
+        }
+        if (/^F([1-9]|1[0-2])$/.test(code)) {
+          return code;
+        }
+        const codeMap = {
+          Escape: "⎋",
+          Backquote: "`",
+          Minus: "-",
+          Equal: "=",
+          Backspace: "⌫",
+          Delete: "⌫",
+          Tab: "⇥",
+          BracketLeft: "[",
+          BracketRight: "]",
+          Backslash: "\\",
+          CapsLock: "⇪",
+          Semicolon: ";",
+          Quote: "'",
+          Enter: "⏎",
+          ShiftLeft: "⇧",
+          ShiftRight: "⇧",
+          Comma: ",",
+          Period: ".",
+          Slash: "/",
+          ControlLeft: "⌃",
+          ControlRight: "⌃",
+          AltLeft: "⌥",
+          AltRight: "⌥",
+          MetaLeft: "⌘",
+          MetaRight: "⌘",
+          Space: "␣",
+          ArrowUp: "↑",
+          ArrowDown: "↓",
+          ArrowLeft: "←",
+          ArrowRight: "→",
+          Fn: "fn",
+        };
+        if (Object.prototype.hasOwnProperty.call(codeMap, code)) {
+          return codeMap[code];
+        }
+        const k = e.key || "";
+        const keyMap = {
+          Escape: "⎋",
+          Backspace: "⌫",
+          Delete: "⌫",
+          Tab: "⇥",
+          CapsLock: "⇪",
+          Enter: "⏎",
+          Shift: "⇧",
+          Control: "⌃",
+          Alt: "⌥",
+          Meta: "⌘",
+          " ": "␣",
+          ArrowUp: "↑",
+          ArrowDown: "↓",
+          ArrowLeft: "←",
+          ArrowRight: "→",
+          Fn: "fn",
+          "+": "=",
+        };
+        if (Object.prototype.hasOwnProperty.call(keyMap, k)) {
+          return keyMap[k];
+        }
+        if (k.length === 1) {
+          const upper = k.toUpperCase();
+          if (VALID_KEYBOARD_KEYS.has(upper)) return upper;
+          if (VALID_KEYBOARD_KEYS.has(k)) return k;
+        }
+        if (/^F([1-9]|1[0-2])$/.test(k)) return k;
+        return null;
+      }
+
+      function loadTheme() {
+        try {
+          const raw = localStorage.getItem(STORAGE_THEME_KEY);
+          if (THEME_OPTIONS.includes(raw)) return raw;
+          return "system";
+        } catch (_) {
+          return "system";
+        }
+      }
+
+      function saveTheme(mode) {
+        try {
+          localStorage.setItem(STORAGE_THEME_KEY, mode);
+        } catch (_) {
+          // ignore
+        }
+      }
+
+      function loadKbCollapsed() {
+        try {
+          return localStorage.getItem(STORAGE_KB_COLLAPSED_KEY) === "1";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function saveKbCollapsed(collapsed) {
+        try {
+          localStorage.setItem(STORAGE_KB_COLLAPSED_KEY, collapsed ? "1" : "0");
+        } catch (_) {
+          // ignore
+        }
+      }
 
       function loadPageSize() {
         try {
@@ -2446,6 +3641,14 @@
         sortByTag: true,
         page: 1,
         pageSize: loadPageSize(),
+        theme: loadTheme(),
+        kbCollapsed: loadKbCollapsed(),
+        selectedKeys: new Set(),
+        physicalKeys: new Set(),
+        hoveredShortcutId: null,
+        lockedShortcutId: null,
+        demoStepIndex: 0,
+        demoTimer: null,
       };
 
       const el = {
@@ -2453,6 +3656,7 @@
         clearBtn: document.getElementById("clearBtn"),
         expandBtn: document.getElementById("expandBtn"),
         categorySelect: document.getElementById("categorySelect"),
+        categoryChips: document.getElementById("categoryChips"),
         tagFilterSelect: document.getElementById("tagFilterSelect"),
         resetTagsBtn: document.getElementById("resetTagsBtn"),
         results: document.getElementById("results"),
@@ -2469,6 +3673,15 @@
         toast: document.getElementById("toast"),
         toastText: document.getElementById("toastText"),
         powerTips: document.getElementById("powerTips"),
+        themeSwitch: document.getElementById("themeSwitch"),
+        keyboardSection: document.getElementById("keyboardSection"),
+        virtualKeyboard: document.getElementById("virtualKeyboard"),
+        kbModeBadge: document.getElementById("kbModeBadge"),
+        kbHudInfo: document.getElementById("kbHudInfo"),
+        kbHudSteps: document.getElementById("kbHudSteps"),
+        kbSelectedSummary: document.getElementById("kbSelectedSummary"),
+        clearKeysBtn: document.getElementById("clearKeysBtn"),
+        toggleKbBtn: document.getElementById("toggleKbBtn"),
       };
 
       function loadJson(key, fallback) {
@@ -2493,6 +3706,36 @@
         map: loadJson(STORAGE_TAGS_KEY, {}),
         custom: loadJson(STORAGE_CUSTOM_TAGS_KEY, []),
       };
+
+      function applyTheme(mode) {
+        const valid = THEME_OPTIONS.includes(mode) ? mode : "system";
+        state.theme = valid;
+        document.documentElement.setAttribute("data-theme", valid);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute("content", valid === "system" ? "light dark" : valid);
+        }
+        saveTheme(valid);
+        if (el.themeSwitch) {
+          el.themeSwitch.querySelectorAll("button[data-theme-value]").forEach((btn) => {
+            const isActive = btn.getAttribute("data-theme-value") === valid;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+        }
+      }
+
+      function applyKbCollapsed(collapsed) {
+        state.kbCollapsed = Boolean(collapsed);
+        saveKbCollapsed(state.kbCollapsed);
+        if (el.keyboardSection) {
+          el.keyboardSection.classList.toggle("is-collapsed", state.kbCollapsed);
+        }
+        if (el.toggleKbBtn) {
+          el.toggleKbBtn.textContent = state.kbCollapsed ? "展开键盘" : "收起键盘";
+          el.toggleKbBtn.setAttribute("aria-expanded", state.kbCollapsed ? "false" : "true");
+        }
+      }
 
       function normalizeTagName(tag) {
         const t = String(tag || "").trim();
@@ -2622,6 +3865,258 @@
         }
       }
 
+      /* --- 模拟键盘渲染与三向联动控制 --- */
+      function renderKeyButtonHtml(k) {
+        const clsList = ["kbKey"];
+        if (k.cls) clsList.push(k.cls);
+        if (k.isPower) clsList.push("is-power");
+        const sideAttr = k.side ? ` data-side="${escapeHtml(k.side)}"` : "";
+        const ariaLabel = KEY_DISPLAY_LABEL[k.key] || k.key;
+        const inner = [
+          k.top ? `<span class="keyTop">${escapeHtml(k.top)}</span>` : "",
+          `<span class="keyMain">${escapeHtml(k.main)}</span>`,
+          k.sub ? `<span class="keySub">${escapeHtml(k.sub)}</span>` : "",
+        ].join("");
+        return `<button type="button" class="${clsList.join(" ")}" style="--u:${k.u || 1}" data-key="${escapeHtml(
+          k.key
+        )}"${sideAttr} aria-label="${escapeHtml(ariaLabel)}"${
+          k.isPower ? ' disabled="disabled" tabindex="-1"' : ' aria-pressed="false"'
+        }>${inner}</button>`;
+      }
+
+      function buildVirtualKeyboard() {
+        if (!el.virtualKeyboard) return;
+        const rowsHtml = KEYBOARD_LAYOUT.map((row) => {
+          const cells = row.keys
+            .map((k) => {
+              if (k.type === "arrows") {
+                return `
+                  <div class="kbArrowCluster" aria-label="方向键">
+                    <button type="button" class="kbKey arrow-up" data-key="↑" aria-label="上方向键 ↑" aria-pressed="false"><span class="keyMain">↑</span></button>
+                    <button type="button" class="kbKey arrow-left" data-key="←" aria-label="左方向键 ←" aria-pressed="false"><span class="keyMain">←</span></button>
+                    <button type="button" class="kbKey arrow-down" data-key="↓" aria-label="下方向键 ↓" aria-pressed="false"><span class="keyMain">↓</span></button>
+                    <button type="button" class="kbKey arrow-right" data-key="→" aria-label="右方向键 →" aria-pressed="false"><span class="keyMain">→</span></button>
+                  </div>
+                `;
+              }
+              return renderKeyButtonHtml(k);
+            })
+            .join("");
+          return `<div class="kbRow${row.rowClass ? " " + row.rowClass : ""}">${cells}</div>`;
+        }).join("");
+        el.virtualKeyboard.innerHTML = rowsHtml;
+
+        el.virtualKeyboard.addEventListener("click", (e) => {
+          const btn = e.target.closest("button.kbKey[data-key]");
+          if (!btn || btn.disabled) return;
+          const key = btn.getAttribute("data-key");
+          if (!key || key === "POWER") return;
+          toggleSelectedKey(key);
+        });
+      }
+
+      function clearDemoTimer() {
+        if (state.demoTimer) {
+          window.clearInterval(state.demoTimer);
+          state.demoTimer = null;
+        }
+      }
+
+      function getActiveDemoShortcut() {
+        const id = state.hoveredShortcutId || state.lockedShortcutId;
+        if (!id) return null;
+        return SHORTCUTS.find((s) => s.id === id) || null;
+      }
+
+      function findShortcutsMatchingPhysicalKeys(pressedSet) {
+        if (!pressedSet || pressedSet.size === 0) return [];
+        const pressedArr = Array.from(pressedSet);
+        return SHORTCUTS.filter((item) => {
+          const steps = getShortcutKeySteps(item);
+          return steps.some((step) => {
+            if (step.length !== pressedArr.length) return false;
+            return step.every((k) => pressedSet.has(k));
+          });
+        });
+      }
+
+      function syncKeyboardVisuals() {
+        if (!el.virtualKeyboard) return;
+        const demoItem = getActiveDemoShortcut();
+        const demoKeys = new Set();
+        if (demoItem) {
+          const steps = getShortcutKeySteps(demoItem);
+          const safeIdx = Math.min(state.demoStepIndex, Math.max(0, steps.length - 1));
+          for (const k of steps[safeIdx] || []) demoKeys.add(k);
+        }
+
+        el.virtualKeyboard.querySelectorAll("button.kbKey[data-key]").forEach((btn) => {
+          const k = btn.getAttribute("data-key");
+          if (!k || k === "POWER") return;
+          const isSelected = state.selectedKeys.has(k);
+          const isLive = state.physicalKeys.has(k);
+          const isDemo = !isLive && demoKeys.has(k);
+          btn.classList.toggle("is-selected", isSelected);
+          btn.classList.toggle("is-live", isLive);
+          btn.classList.toggle("is-demo", isDemo);
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+
+        // 同步列表中锁定演示的高亮卡片
+        if (el.results) {
+          const activeId = state.hoveredShortcutId || state.lockedShortcutId;
+          el.results.querySelectorAll(".item[data-id]").forEach((card) => {
+            card.classList.toggle("is-previewing", Boolean(activeId && card.getAttribute("data-id") === activeId));
+          });
+        }
+
+        renderKeyboardHud(demoItem);
+      }
+
+      function renderKeyboardHud(demoItem) {
+        if (!el.kbModeBadge || !el.kbHudInfo || !el.kbHudSteps) return;
+
+        const hasSelected = state.selectedKeys.size > 0;
+        if (el.clearKeysBtn) {
+          el.clearKeysBtn.style.display = hasSelected ? "inline-flex" : "none";
+        }
+        if (el.kbSelectedSummary) {
+          el.kbSelectedSummary.textContent = hasSelected
+            ? `已选键位筛选：${Array.from(state.selectedKeys).join(" + ")}`
+            : "未选择筛选键位";
+        }
+
+        // 优先级 1：实体键盘实时同步
+        if (state.physicalKeys.size > 0) {
+          const pressed = Array.from(state.physicalKeys);
+          const matched = findShortcutsMatchingPhysicalKeys(state.physicalKeys);
+          el.kbModeBadge.setAttribute("data-mode", "live");
+          el.kbModeBadge.textContent = "实体键盘同步";
+          const matchHtml =
+            matched.length > 0
+              ? `<span class="badge reco">命中：${escapeHtml(
+                  matched.map((m) => m.title).slice(0, 2).join(" / ")
+                )}${matched.length > 2 ? ` 等 ${matched.length} 项` : ""}</span>`
+              : `<span class="kbHudDesc">继续组合修饰键与主键，实时匹配快捷键</span>`;
+          el.kbHudInfo.innerHTML = `
+            <span class="combo">${renderKbd(pressed)}</span>
+            ${matchHtml}
+          `;
+          el.kbHudSteps.innerHTML = "";
+          return;
+        }
+
+        // 优先级 2：列表悬停 / 锁定演示
+        if (demoItem) {
+          el.kbModeBadge.setAttribute("data-mode", "demo");
+          el.kbModeBadge.textContent = state.lockedShortcutId === demoItem.id ? "已锁定演示" : "列表演示";
+          const hasMulti = Array.isArray(demoItem.combos) && demoItem.combos.length > 1;
+          const activeComboParts = hasMulti
+            ? demoItem.combos[Math.min(state.demoStepIndex, demoItem.combos.length - 1)].symbols
+            : demoItem.symbols;
+          el.kbHudInfo.innerHTML = `
+            <span class="combo">${renderKbd(activeComboParts)}</span>
+            <span class="kbHudTitle">${escapeHtml(demoItem.title)}</span>
+            <span class="kbHudDesc">${escapeHtml(demoItem.one)}</span>
+          `;
+          if (hasMulti) {
+            const stepBtns = demoItem.combos
+              .map((c, idx) => {
+                const isAct = idx === state.demoStepIndex;
+                return `<button type="button" class="stepPill${isAct ? " active" : ""}" data-demo-step="${idx}">第 ${
+                  idx + 1
+                } 步：${escapeHtml(c.symbols.join("+"))}</button>`;
+              })
+              .join("");
+            el.kbHudSteps.innerHTML = `
+              ${stepBtns}
+              <button type="button" class="stepPill" data-demo-play="1">依次演示</button>
+            `;
+          } else {
+            el.kbHudSteps.innerHTML = "";
+          }
+          return;
+        }
+
+        // 优先级 3：键位反查筛选态
+        if (hasSelected) {
+          const selectedArr = Array.from(state.selectedKeys);
+          const count = filteredShortcuts().length;
+          el.kbModeBadge.setAttribute("data-mode", "filter");
+          el.kbModeBadge.textContent = "键位反查";
+          el.kbHudInfo.innerHTML = `
+            <span class="kbHudTitle">包含键位：</span>
+            <span class="combo">${renderKbd(selectedArr)}</span>
+            <span class="kbHudDesc">当前匹配 ${count} 条快捷键（再次点击键帽可取消）</span>
+          `;
+          el.kbHudSteps.innerHTML = "";
+          return;
+        }
+
+        // 待机态
+        el.kbModeBadge.setAttribute("data-mode", "idle");
+        el.kbModeBadge.textContent = "交互演示";
+        el.kbHudInfo.innerHTML = `
+          <span class="kbHudDesc">悬停或点击下方快捷键演示键位 · 敲击实体键盘实时同步 · 点击模拟键帽反查快捷键</span>
+        `;
+        el.kbHudSteps.innerHTML = "";
+      }
+
+      function setHoveredShortcut(id) {
+        if (state.hoveredShortcutId === id) return;
+        clearDemoTimer();
+        state.hoveredShortcutId = id;
+        state.demoStepIndex = 0;
+        syncKeyboardVisuals();
+      }
+
+      function toggleLockedShortcut(id) {
+        clearDemoTimer();
+        if (state.lockedShortcutId === id) {
+          state.lockedShortcutId = null;
+        } else {
+          state.lockedShortcutId = id;
+          state.demoStepIndex = 0;
+        }
+        syncKeyboardVisuals();
+      }
+
+      function playDemoSequence(item) {
+        if (!item || !Array.isArray(item.combos) || item.combos.length <= 1) return;
+        clearDemoTimer();
+        state.lockedShortcutId = item.id;
+        state.demoStepIndex = 0;
+        syncKeyboardVisuals();
+        let step = 0;
+        state.demoTimer = window.setInterval(() => {
+          step += 1;
+          if (step >= item.combos.length) {
+            clearDemoTimer();
+            return;
+          }
+          state.demoStepIndex = step;
+          syncKeyboardVisuals();
+        }, 900);
+      }
+
+      function toggleSelectedKey(key) {
+        if (!VALID_KEYBOARD_KEYS.has(key)) return;
+        if (state.selectedKeys.has(key)) {
+          state.selectedKeys.delete(key);
+        } else {
+          state.selectedKeys.add(key);
+        }
+        state.page = 1;
+        render();
+      }
+
+      function clearSelectedKeys() {
+        if (state.selectedKeys.size === 0) return;
+        state.selectedKeys.clear();
+        state.page = 1;
+        render();
+      }
+
       function matches(item, q) {
         if (!q) return true;
         const tag = getTagFor(item.id);
@@ -2640,12 +4135,22 @@
         return hay.includes(q);
       }
 
+      function matchesSelectedKeys(item) {
+        if (state.selectedKeys.size === 0) return true;
+        const itemKeys = getAllMappedKeys(item);
+        for (const k of state.selectedKeys) {
+          if (!itemKeys.has(k)) return false;
+        }
+        return true;
+      }
+
       function filteredShortcuts() {
         const q = normalizeText(state.q);
         return SHORTCUTS.filter((s) => {
           if (state.onlyReco && !s.recommended) return false;
           if (state.category !== "all" && s.category !== state.category) return false;
           if (state.tagFilter !== "all" && getTagFor(s.id) !== state.tagFilter) return false;
+          if (!matchesSelectedKeys(s)) return false;
           return matches(s, q);
         });
       }
@@ -2663,6 +4168,30 @@
           .join("");
         el.categorySelect.value = state.category;
         if (el.categorySelect.value !== state.category) state.category = "all";
+      }
+
+      function renderCategoryChips() {
+        if (!el.categoryChips) return;
+        const countsByCat = new Map();
+        for (const s of SHORTCUTS) {
+          countsByCat.set(s.category, (countsByCat.get(s.category) || 0) + 1);
+        }
+        const cats = [
+          { id: "all", name: "全部", count: SHORTCUTS.length },
+          ...CATEGORIES.slice()
+            .sort((a, b) => a.order - b.order)
+            .map((c) => ({ id: c.id, name: c.name, count: countsByCat.get(c.id) || 0 })),
+        ];
+        el.categoryChips.innerHTML = cats
+          .map((c) => {
+            const isActive = state.category === c.id;
+            return `<button type="button" class="catChip${isActive ? " active" : ""}" role="tab" aria-selected="${
+              isActive ? "true" : "false"
+            }" data-cat-chip="${escapeHtml(c.id)}">${escapeHtml(
+              c.name
+            )}<span class="catChipCount">${c.count}</span></button>`;
+          })
+          .join("");
       }
 
       function renderTagFilterSelect() {
@@ -2688,7 +4217,7 @@
               ? ""
               : `相关快捷键：${related.map((s) => comboToText(s, false)).join("，")}`;
           return `
-            <div class="item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px">
+            <div class="item" style="padding:10px 12px; margin-top:10px">
               <div class="row" style="justify-content: space-between; gap: 12px">
                 <div>
                   <div class="itemTitle">${escapeHtml(tip.title)}</div>
@@ -2887,6 +4416,28 @@
 
         el.results.innerHTML = html.join("");
 
+        el.results.querySelectorAll(".item[data-id]").forEach((card) => {
+          const id = card.getAttribute("data-id");
+          if (!id) return;
+          card.addEventListener("mouseenter", () => {
+            setHoveredShortcut(id);
+          });
+          card.addEventListener("mouseleave", () => {
+            if (state.hoveredShortcutId === id) {
+              setHoveredShortcut(null);
+            }
+          });
+          const mainEl = card.querySelector(".itemMain");
+          if (mainEl) {
+            mainEl.addEventListener("click", (e) => {
+              if (e.target.closest("button, select, option, summary, details, a, input")) {
+                return;
+              }
+              toggleLockedShortcut(id);
+            });
+          }
+        });
+
         el.results.querySelectorAll("button[data-copy]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const text = btn.getAttribute("data-copy") || "";
@@ -3005,7 +4556,7 @@
                 parts
               )}</span>`;
               if (idx === item.combos.length - 1) return html;
-              return `${html}<span class="sub" style="padding:0 8px">→</span>`;
+              return `${html}<span class="sub" style="padding:0 6px">→</span>`;
             })
             .join("");
         }
@@ -3089,6 +4640,9 @@
         }
         if (state.category !== "all") pieces.push(`分类：${getCategoryName(state.category)}`);
         if (state.tagFilter !== "all") pieces.push(`标签：${state.tagFilter}`);
+        if (state.selectedKeys.size > 0) {
+          pieces.push(`键位：${Array.from(state.selectedKeys).join("+")}`);
+        }
         if (q) pieces.push(`关键词：${state.q}`);
         const tagPart = orderedTags
           .filter((t) => counts[t])
@@ -3100,6 +4654,7 @@
 
       function render() {
         renderCategorySelect();
+        renderCategoryChips();
         renderTagFilterSelect();
         renderPowerTips();
         renderProgress();
@@ -3113,8 +4668,60 @@
         renderResults(pageMeta.pageItems, totalByCat);
         renderPagination(pageMeta);
         renderStats(filtered, pageMeta);
+        syncKeyboardVisuals();
         el.empty.style.display = filtered.length === 0 ? "block" : "none";
         el.expandBtn.textContent = state.expanded ? "收起说明" : "展开说明";
+      }
+
+      if (el.themeSwitch) {
+        el.themeSwitch.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-theme-value]");
+          if (!btn) return;
+          applyTheme(btn.getAttribute("data-theme-value"));
+        });
+      }
+
+      if (el.toggleKbBtn) {
+        el.toggleKbBtn.addEventListener("click", () => {
+          applyKbCollapsed(!state.kbCollapsed);
+        });
+      }
+
+      if (el.clearKeysBtn) {
+        el.clearKeysBtn.addEventListener("click", () => {
+          clearSelectedKeys();
+        });
+      }
+
+      if (el.kbHudSteps) {
+        el.kbHudSteps.addEventListener("click", (e) => {
+          const stepBtn = e.target.closest("button[data-demo-step]");
+          if (stepBtn) {
+            clearDemoTimer();
+            state.demoStepIndex = Number(stepBtn.getAttribute("data-demo-step")) || 0;
+            const activeItem = getActiveDemoShortcut();
+            if (activeItem) state.lockedShortcutId = activeItem.id;
+            syncKeyboardVisuals();
+            return;
+          }
+          const playBtn = e.target.closest("button[data-demo-play]");
+          if (playBtn) {
+            const activeItem = getActiveDemoShortcut();
+            if (activeItem) playDemoSequence(activeItem);
+          }
+        });
+      }
+
+      if (el.categoryChips) {
+        el.categoryChips.addEventListener("click", (e) => {
+          const chip = e.target.closest("button[data-cat-chip]");
+          if (!chip) return;
+          const catId = chip.getAttribute("data-cat-chip") || "all";
+          if (state.category === catId) return;
+          state.category = catId;
+          state.page = 1;
+          render();
+        });
       }
 
       el.q.addEventListener("input", () => {
@@ -3125,6 +4732,7 @@
       el.clearBtn.addEventListener("click", () => {
         el.q.value = "";
         state.q = "";
+        state.selectedKeys.clear();
         state.page = 1;
         render();
         el.q.focus();
@@ -3172,13 +4780,19 @@
         showToast("已重置：全部为待学习");
       });
 
+      function isEditableTarget(target) {
+        if (!target) return false;
+        const tag = target.tagName;
+        return (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          Boolean(target.isContentEditable)
+        );
+      }
+
       document.addEventListener("keydown", (e) => {
-        const target = e.target;
-        const isTypingTarget =
-          target &&
-          (target.tagName === "INPUT" ||
-            target.tagName === "TEXTAREA" ||
-            target.isContentEditable);
+        const isTypingTarget = isEditableTarget(e.target);
 
         if (!isTypingTarget && e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
           e.preventDefault();
@@ -3189,8 +4803,53 @@
         if (e.key === "Escape") {
           if (document.activeElement === el.q && el.q.value) {
             el.clearBtn.click();
+            return;
           }
         }
+
+        if (!isTypingTarget) {
+          const mapped = mapKeyboardEventToKey(e);
+          if (e.metaKey) state.physicalKeys.add("⌘");
+          if (e.ctrlKey) state.physicalKeys.add("⌃");
+          if (e.altKey) state.physicalKeys.add("⌥");
+          if (e.shiftKey) state.physicalKeys.add("⇧");
+          if (mapped && VALID_KEYBOARD_KEYS.has(mapped)) {
+            state.physicalKeys.add(mapped);
+          }
+          if (state.physicalKeys.size > 0) {
+            syncKeyboardVisuals();
+          }
+        }
+      });
+
+      document.addEventListener("keyup", (e) => {
+        const mapped = mapKeyboardEventToKey(e);
+        if (mapped) {
+          state.physicalKeys.delete(mapped);
+          // macOS 下按住 Meta 时主键 keyup 常被系统吞掉，释放 Meta 时清理非修饰键防卡键
+          if (mapped === "⌘") {
+            const mods = new Set(["⌘", "⌃", "⌥", "⇧"]);
+            for (const k of Array.from(state.physicalKeys)) {
+              if (!mods.has(k)) state.physicalKeys.delete(k);
+            }
+          }
+        }
+        if (!e.metaKey) state.physicalKeys.delete("⌘");
+        if (!e.ctrlKey) state.physicalKeys.delete("⌃");
+        if (!e.altKey) state.physicalKeys.delete("⌥");
+        if (!e.shiftKey) state.physicalKeys.delete("⇧");
+        syncKeyboardVisuals();
+      });
+
+      function clearPhysicalKeys() {
+        if (state.physicalKeys.size === 0) return;
+        state.physicalKeys.clear();
+        syncKeyboardVisuals();
+      }
+
+      window.addEventListener("blur", clearPhysicalKeys);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) clearPhysicalKeys();
       });
 
       document.getElementById("toTop").addEventListener("click", (e) => {
@@ -3198,6 +4857,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
+      buildVirtualKeyboard();
+      applyTheme(state.theme);
+      applyKbCollapsed(state.kbCollapsed);
       render();
     </script>
   </body>
