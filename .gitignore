@@ -1,0 +1,4 @@
+# ArchEng Antigravity worktree sandbox & Python cache
+.agents/worktrees/
+__pycache__/
+.DS_Store
