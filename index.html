@@ -9,34 +9,51 @@
       :root {
         --bg: #0b0d12;
         --card: #111522;
+        --cardHover: rgba(255, 255, 255, 0.03);
+        --surface: rgba(255, 255, 255, 0.035);
         --muted: #8b93a8;
         --text: #e9ecf6;
         --accent: #7aa2ff;
-        --accent2: #9bffd4;
-        --border: rgba(255, 255, 255, 0.08);
-        --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-        --kbd: rgba(255, 255, 255, 0.06);
-        --kbdBorder: rgba(255, 255, 255, 0.12);
+        --accent2: #5ce6b4;
+        --border: rgba(255, 255, 255, 0.09);
+        --borderStrong: rgba(255, 255, 255, 0.18);
+        --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        --kbd: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+        --kbdBorder: rgba(255, 255, 255, 0.16);
+        --kbdShadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         --danger: #ff6b6b;
-        --ok: #9bffd4;
+        --ok: #5ce6b4;
         --warn: #ffd166;
-        --radius: 16px;
-        --radiusSm: 12px;
+        --custom: #c084fc;
+        --focusRing: 0 0 0 3px rgba(122, 162, 255, 0.32);
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b93a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        --radius: 14px;
+        --radiusSm: 10px;
         --container: 1100px;
       }
 
       @media (prefers-color-scheme: light) {
         :root {
-          --bg: #f6f7fb;
+          --bg: #f5f7fb;
           --card: #ffffff;
+          --cardHover: rgba(47, 107, 255, 0.035);
+          --surface: rgba(15, 25, 55, 0.03);
           --muted: #5b647a;
-          --text: #0b1020;
+          --text: #0f172a;
           --accent: #2f6bff;
-          --accent2: #0dbf7d;
-          --border: rgba(15, 25, 55, 0.12);
-          --shadow: 0 12px 40px rgba(15, 25, 55, 0.12);
-          --kbd: rgba(15, 25, 55, 0.04);
-          --kbdBorder: rgba(15, 25, 55, 0.14);
+          --accent2: #0ea96f;
+          --border: rgba(15, 25, 55, 0.11);
+          --borderStrong: rgba(15, 25, 55, 0.22);
+          --shadow: 0 10px 30px rgba(15, 25, 55, 0.08);
+          --kbd: linear-gradient(180deg, #ffffff, #eef1f7);
+          --kbdBorder: rgba(15, 25, 55, 0.18);
+          --kbdShadow: 0 2px 0 rgba(15, 25, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          --danger: #e11d48;
+          --ok: #0ea96f;
+          --warn: #d97706;
+          --custom: #7c3aed;
+          --focusRing: 0 0 0 3px rgba(47, 107, 255, 0.22);
+          --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b647a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
         }
       }
 
@@ -57,6 +74,7 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
       }
 
       a {
@@ -67,76 +85,7 @@
       .container {
         max-width: var(--container);
         margin: 0 auto;
-        padding: 28px 18px 48px;
-      }
-
-      header.hero {
-        padding: 26px 0 16px;
-      }
-
-      .title {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(26px, 2.6vw, 40px);
-        letter-spacing: -0.02em;
-      }
-
-      .sub {
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        padding: 14px 0 12px;
-        backdrop-filter: blur(14px);
-        background: linear-gradient(
-          to bottom,
-          rgba(10, 12, 18, 0.86),
-          rgba(10, 12, 18, 0.5) 65%,
-          transparent
-        );
-        border-bottom: 1px solid transparent;
-      }
-
-      @media (prefers-color-scheme: light) {
-        .topbar {
-          background: linear-gradient(
-            to bottom,
-            rgba(246, 247, 251, 0.92),
-            rgba(246, 247, 251, 0.68) 65%,
-            transparent
-          );
-        }
-      }
-
-      .controls {
-        display: grid;
-        grid-template-columns: 1.4fr 1fr;
-        gap: 14px;
-        align-items: start;
-      }
-
-      @media (max-width: 880px) {
-        .controls {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .searchCard {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        padding: 14px;
+        padding: 20px 18px 48px;
       }
 
       .row {
@@ -146,158 +95,297 @@
         flex-wrap: wrap;
       }
 
-      .searchRow {
-        gap: 12px;
+      /* --- 吸顶工具栏与学习进度 --- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: rgba(11, 13, 18, 0.86);
+        border-bottom: 1px solid var(--border);
       }
 
-      .searchRow input[type="search"] {
-        flex: 1;
-        min-width: 240px;
-        border: 1px solid var(--border);
-        background: transparent;
-        color: var(--text);
-        padding: 12px 12px;
-        border-radius: 12px;
-        outline: none;
+      @media (prefers-color-scheme: light) {
+        .topbar {
+          background: rgba(245, 247, 251, 0.9);
+        }
       }
 
-      .searchRow input[type="search"]::placeholder {
-        color: color-mix(in srgb, var(--muted) 80%, transparent);
+      .topbar .container {
+        padding: 12px 18px;
       }
 
-      .pillBtn {
-        border: 1px solid var(--border);
-        background: transparent;
-        color: var(--text);
-        padding: 10px 12px;
-        border-radius: 999px;
-        cursor: pointer;
-        user-select: none;
-        transition: transform 0.08s ease, background 0.15s ease;
-      }
-
-      .pillBtn:active {
-        transform: translateY(1px);
-      }
-
-      .pillBtn[aria-pressed="true"] {
-        border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-        background: color-mix(in srgb, var(--accent) 18%, transparent);
-      }
-
-      .hint {
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .filters {
-        display: grid;
-        gap: 12px;
-      }
-
-      .filterCard {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        padding: 14px;
-      }
-
-      .filterTitle {
+      .topbarHeader {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
+        gap: 14px;
+        flex-wrap: wrap;
       }
 
-      .filterTitle h2 {
+      .brandBlock {
+        min-width: 0;
+      }
+
+      h1 {
         margin: 0;
-        font-size: 14px;
-        letter-spacing: 0.02em;
-        color: color-mix(in srgb, var(--muted) 70%, var(--text));
-        text-transform: uppercase;
+        font-size: clamp(19px, 2vw, 25px);
+        letter-spacing: -0.02em;
+        line-height: 1.25;
       }
 
-      .stats {
+      .sub {
         color: var(--muted);
         font-size: 13px;
       }
 
-      .chips {
+      .progressCard {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 220px;
+        max-width: 320px;
+        flex: 0 1 280px;
+        padding: 8px 12px;
+        border-radius: var(--radiusSm);
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      .progressHeader {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .progressHeader strong {
+        color: var(--text);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .progressTrack {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--border);
+        overflow: hidden;
+      }
+
+      .progressFill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        transition: width 0.28s ease;
+      }
+
+      .toolbar {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) 168px 156px auto auto auto;
+        gap: 8px;
+        align-items: center;
+      }
+
+      @media (max-width: 960px) {
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .toolbar #q {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .progressCard {
+          max-width: none;
+          flex: 1 1 100%;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* --- 表单与按钮控件 --- */
+      .field,
+      select.field {
+        width: 100%;
+        border: 1px solid var(--border);
+        background-color: var(--card);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: var(--radiusSm);
+        font-size: 13.5px;
+        line-height: 1.4;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      }
+
+      .field::placeholder {
+        color: color-mix(in srgb, var(--muted) 78%, transparent);
+      }
+
+      .field:hover,
+      select.field:hover {
+        border-color: var(--borderStrong);
+      }
+
+      .field:focus-visible,
+      select.field:focus-visible {
+        border-color: var(--accent);
+        box-shadow: var(--focusRing);
+      }
+
+      select.field {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 34px;
+        background-image: var(--chevron);
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 14px 14px;
+        cursor: pointer;
+      }
+
+      select option {
+        background: var(--card);
+        color: var(--text);
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        padding: 9px 12px;
+        border-radius: var(--radiusSm);
+        cursor: pointer;
+        transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .btn:hover:not(:disabled) {
+        border-color: var(--borderStrong);
+        background: var(--cardHover);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .btn:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: var(--focusRing);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn.primary {
+        border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+        background: color-mix(in srgb, var(--accent) 16%, var(--card));
+        color: var(--text);
+      }
+
+      .btn.primary:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 24%, var(--card));
+      }
+
+      .togglesRow {
+        margin-top: 9px;
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .togglesGroup {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
       }
 
       label.toggle {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         color: var(--muted);
         font-size: 13px;
         user-select: none;
+        cursor: pointer;
+        transition: color 0.15s ease;
+      }
+
+      label.toggle:hover {
+        color: var(--text);
       }
 
       label.toggle input {
         accent-color: var(--accent);
-      }
-
-      main {
-        margin-top: 18px;
-      }
-
-      .sectionTitle {
-        margin: 22px 0 10px;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .sectionTitle h2 {
+        cursor: pointer;
         margin: 0;
-        font-size: 18px;
-        letter-spacing: -0.01em;
       }
 
-      .sectionTitle .anchor {
+      label.toggle input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .stats {
         color: var(--muted);
-        font-size: 13px;
-        border: 1px solid var(--border);
-        padding: 8px 10px;
-        border-radius: 999px;
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
       }
 
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+      /* --- 主内容与折叠面板 --- */
+      main {
+        margin-top: 6px;
       }
 
-      @media (max-width: 900px) {
-        .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      article.card {
+      .panel {
+        margin-top: 12px;
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 14px;
-        box-shadow: var(--shadow);
+        padding: 10px 14px;
       }
 
-      .cardTop {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        justify-content: space-between;
+      .panel > summary {
+        cursor: pointer;
+        color: color-mix(in srgb, var(--muted) 70%, var(--text));
+        list-style: none;
+        user-select: none;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 6px;
       }
 
+      .panel > summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focusRing);
+      }
+
+      .panel > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      /* --- 快捷键按键与徽章 --- */
       .combo {
         display: inline-flex;
         align-items: center;
@@ -310,89 +398,243 @@
         align-items: center;
         justify-content: center;
         min-width: 28px;
-        padding: 6px 9px;
-        border-radius: 10px;
+        padding: 5px 8px;
+        border-radius: 8px;
         border: 1px solid var(--kbdBorder);
         background: var(--kbd);
-        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: var(--kbdShadow);
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
           "Liberation Mono", "Courier New", monospace;
-        font-size: 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.2;
         color: var(--text);
       }
 
-      .meta h3 {
-        margin: 0 0 4px;
-        font-size: 16px;
-        letter-spacing: -0.01em;
-      }
-
-      .meta .one {
-        margin: 0;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .badges {
-        margin-top: 8px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
       .badge {
+        display: inline-flex;
+        align-items: center;
         font-size: 12px;
         color: color-mix(in srgb, var(--muted) 68%, var(--text));
         border: 1px solid var(--border);
-        background: transparent;
-        padding: 5px 8px;
+        background: var(--surface);
+        padding: 3px 8px;
         border-radius: 999px;
+        line-height: 1.4;
       }
 
       .badge.reco {
         border-color: color-mix(in srgb, var(--accent2) 55%, var(--border));
         background: color-mix(in srgb, var(--accent2) 14%, transparent);
-        color: color-mix(in srgb, var(--accent2) 70%, var(--text));
+        color: color-mix(in srgb, var(--accent2) 78%, var(--text));
+        font-weight: 500;
       }
 
-      .actions {
+      /* --- 分组标题与锚点 --- */
+      .groupTitle {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        scroll-margin-top: 170px;
+      }
+
+      .groupTitle h2 {
+        margin: 0;
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .groupTitle .anchor {
+        color: var(--muted);
+        font-size: 12px;
+        border: 1px solid var(--border);
+        padding: 3px 9px;
+        border-radius: 999px;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .groupTitle .anchor:hover {
+        color: var(--text);
+        border-color: var(--borderStrong);
+      }
+
+      /* --- 清单列表与行样式 --- */
+      .list {
+        margin-top: 10px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .listHeader,
+      .itemMain {
+        display: grid;
+        grid-template-columns: 220px 1fr 236px;
+        gap: 14px;
+        align-items: center;
+        padding: 11px 14px;
+      }
+
+      .listHeader {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .item {
+        border-bottom: 1px solid var(--border);
+        transition: background-color 0.15s ease;
+      }
+
+      .item:hover {
+        background: var(--cardHover);
+      }
+
+      .item:last-child {
+        border-bottom: none;
+      }
+
+      .itemTitle {
+        font-size: 14.5px;
+        margin: 0;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .itemOne {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .itemMetaRow {
+        margin-top: 7px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .catPill {
         display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+
+      .itemRight {
+        display: flex;
         gap: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* --- 标签胶囊与语义配色 --- */
+      .tagBox {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 5px 10px 5px 10px;
+        border-radius: 999px;
+        transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .tagBox:focus-within {
+        border-color: var(--accent);
+        box-shadow: var(--focusRing);
+      }
+
+      .tagDot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--muted);
         flex-shrink: 0;
       }
 
-      .btn {
-        border: 1px solid var(--border);
-        background: transparent;
+      .tagBox[data-tag-key="todo"] {
+        border-color: color-mix(in srgb, var(--warn) 42%, var(--border));
+        background: color-mix(in srgb, var(--warn) 11%, transparent);
+      }
+      .tagBox[data-tag-key="todo"] .tagDot {
+        background: var(--warn);
+      }
+
+      .tagBox[data-tag-key="new"] {
+        border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+      }
+      .tagBox[data-tag-key="new"] .tagDot {
+        background: var(--accent);
+      }
+
+      .tagBox[data-tag-key="weak"] {
+        border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+        background: color-mix(in srgb, var(--danger) 12%, transparent);
+      }
+      .tagBox[data-tag-key="weak"] .tagDot {
+        background: var(--danger);
+      }
+
+      .tagBox[data-tag-key="strong"] {
+        border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+        background: color-mix(in srgb, var(--ok) 12%, transparent);
+      }
+      .tagBox[data-tag-key="strong"] .tagDot {
+        background: var(--ok);
+      }
+
+      .tagBox[data-tag-key="custom"] {
+        border-color: color-mix(in srgb, var(--custom) 45%, var(--border));
+        background: color-mix(in srgb, var(--custom) 12%, transparent);
+      }
+      .tagBox[data-tag-key="custom"] .tagDot {
+        background: var(--custom);
+      }
+
+      .tagSelect {
+        appearance: none;
+        -webkit-appearance: none;
+        border: none;
+        background-color: transparent;
+        background-image: var(--chevron);
+        background-repeat: no-repeat;
+        background-position: right 0 center;
+        background-size: 13px 13px;
+        padding: 1px 18px 1px 0;
         color: var(--text);
-        padding: 9px 10px;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: transform 0.08s ease, background 0.15s ease;
+        outline: none;
         font-size: 13px;
-        user-select: none;
+        font-weight: 500;
+        cursor: pointer;
       }
 
-      .btn:active {
-        transform: translateY(1px);
-      }
-
-      .btn.primary {
-        border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-        background: color-mix(in srgb, var(--accent) 16%, transparent);
-      }
-
-      details {
-        margin-top: 12px;
-        border-top: 1px solid var(--border);
-        padding-top: 10px;
-      }
-
+      /* --- 详细说明折叠 --- */
       details > summary {
         cursor: pointer;
-        color: color-mix(in srgb, var(--muted) 60%, var(--text));
+        color: color-mix(in srgb, var(--muted) 65%, var(--text));
         list-style: none;
         user-select: none;
+        font-size: 13px;
       }
 
       details > summary::-webkit-details-marker {
@@ -411,7 +653,7 @@
       }
 
       .detail {
-        margin-top: 10px;
+        margin-top: 8px;
         color: color-mix(in srgb, var(--muted) 55%, var(--text));
         font-size: 13.5px;
       }
@@ -421,63 +663,169 @@
       }
 
       .detail ul {
-        margin: 8px 0 0;
+        margin: 6px 0 0;
         padding-left: 18px;
       }
 
       .detail li {
-        margin: 6px 0;
+        margin: 5px 0;
       }
 
-      .keyLegend {
-        margin-top: 18px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+      .item details {
+        margin: 0;
+        border-top: 1px dashed var(--border);
+        padding: 8px 14px 10px;
       }
 
+      .item details > summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focusRing);
+        border-radius: 6px;
+      }
+
+      /* --- 移动端单列卡片排版 --- */
       @media (max-width: 900px) {
-        .keyLegend {
+        .listHeader {
+          display: none;
+        }
+
+        .itemMain {
           grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 14px;
+        }
+
+        .itemRight {
+          justify-content: space-between;
+          padding-top: 4px;
+          border-top: 1px solid var(--border);
+        }
+
+        .item details {
+          padding: 9px 14px 12px;
         }
       }
 
-      .legendCard {
-        background: color-mix(in srgb, var(--card) 86%, transparent);
-        border: 1px dashed var(--border);
-        border-radius: var(--radius);
+      /* --- 分页控件 --- */
+      .pagination {
+        margin-top: 18px;
         padding: 12px 14px;
-      }
-
-      .legendCard h3 {
-        margin: 0 0 8px;
-        font-size: 14px;
-        letter-spacing: -0.01em;
-      }
-
-      .legendGrid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .legendItem {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
         display: flex;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .paginationMeta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pageSizeLabel {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         color: var(--muted);
         font-size: 13px;
       }
 
+      select.pageSizeSelect {
+        width: auto;
+        min-width: 84px;
+        padding: 6px 30px 6px 10px;
+        font-size: 13px;
+      }
+
+      .paginationNav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .pageBtn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        border-radius: var(--radiusSm);
+        font-size: 13px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .pageBtn:hover:not(:disabled):not(.active) {
+        border-color: var(--borderStrong);
+        background: var(--cardHover);
+      }
+
+      .pageBtn:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: var(--focusRing);
+      }
+
+      .pageBtn.active {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 22%, var(--card));
+        color: var(--text);
+        font-weight: 650;
+      }
+
+      .pageBtn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .pageEllipsis {
+        padding: 0 4px;
+        color: var(--muted);
+        user-select: none;
+        font-size: 13px;
+      }
+
+      @media (max-width: 640px) {
+        .pagination {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .paginationMeta {
+          justify-content: space-between;
+        }
+
+        .paginationNav {
+          justify-content: center;
+        }
+      }
+
+      /* --- Toast / Empty / Footer --- */
       .toast {
         position: fixed;
         left: 50%;
         bottom: 18px;
         transform: translateX(-50%);
-        background: color-mix(in srgb, var(--card) 92%, transparent);
-        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 94%, transparent);
+        border: 1px solid var(--borderStrong);
         border-radius: 999px;
-        padding: 10px 12px;
+        padding: 10px 14px;
         box-shadow: var(--shadow);
         color: var(--text);
         font-size: 13px;
@@ -485,6 +833,7 @@
         gap: 10px;
         align-items: center;
         max-width: calc(100vw - 20px);
+        z-index: 50;
       }
 
       .toast.show {
@@ -492,10 +841,21 @@
       }
 
       .toast .dot {
-        width: 10px;
-        height: 10px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
         background: var(--ok);
+      }
+
+      .empty {
+        margin-top: 14px;
+        color: var(--muted);
+        background: color-mix(in srgb, var(--card) 70%, transparent);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 18px 16px;
+        text-align: center;
+        font-size: 13.5px;
       }
 
       .footer {
@@ -508,238 +868,50 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 8px;
+        margin-top: 10px;
       }
 
       .footer .links a {
         color: var(--muted);
         border: 1px solid var(--border);
-        padding: 8px 10px;
+        padding: 7px 11px;
         border-radius: 999px;
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
 
-      .empty {
-        margin-top: 14px;
-        color: var(--muted);
-        background: color-mix(in srgb, var(--card) 60%, transparent);
-        border: 1px dashed var(--border);
-        border-radius: var(--radius);
-        padding: 14px;
-      }
-
-      /* --- 简洁清单布局（覆盖/补充） --- */
-      .topbar {
-        border-bottom: 1px solid var(--border);
-      }
-
-      h1 {
-        font-size: clamp(20px, 2.2vw, 28px);
-      }
-
-      .toolbar {
-        margin-top: 12px;
-        display: grid;
-        grid-template-columns: 1fr 160px 160px auto auto auto;
-        gap: 10px;
-        align-items: center;
-      }
-
-      @media (max-width: 980px) {
-        .toolbar {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      .field,
-      select.field {
-        width: 100%;
-        border: 1px solid var(--border);
-        background: transparent;
+      .footer .links a:hover {
         color: var(--text);
-        padding: 10px 12px;
-        border-radius: 12px;
-        outline: none;
-      }
-
-      select.field {
-        appearance: none;
-      }
-
-      .togglesRow {
-        margin-top: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        align-items: center;
-      }
-
-      .panel {
-        margin-top: 14px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 10px 12px;
-      }
-
-      .panel > summary {
-        cursor: pointer;
-        color: color-mix(in srgb, var(--muted) 70%, var(--text));
-        list-style: none;
-        user-select: none;
-        font-size: 13px;
-      }
-
-      .panel > summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .list {
-        margin-top: 12px;
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        overflow: hidden;
-      }
-
-      .listHeader,
-      .itemMain {
-        display: grid;
-        grid-template-columns: 230px 1fr 240px;
-        gap: 12px;
-        align-items: center;
-        padding: 10px 12px;
-      }
-
-      .listHeader {
-        background: color-mix(in srgb, var(--card) 96%, transparent);
-        border-bottom: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      @media (max-width: 900px) {
-        .listHeader {
-          display: none;
-        }
-
-        .itemMain {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .item {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .item:last-child {
-        border-bottom: none;
-      }
-
-      .itemTitle {
-        font-size: 14px;
-        margin: 0;
-        font-weight: 650;
-      }
-
-      .itemOne {
-        margin: 3px 0 0;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .itemMetaRow {
-        margin-top: 6px;
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      .catPill {
-        font-size: 12px;
-        color: var(--muted);
-        border: 1px solid var(--border);
-        padding: 4px 8px;
-        border-radius: 999px;
-      }
-
-      .itemRight {
-        display: flex;
-        gap: 8px;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      .tagBox {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid var(--border);
-        padding: 7px 10px;
-        border-radius: 999px;
-      }
-
-      .tagDot {
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-        background: var(--muted);
-      }
-
-      .tagBox[data-tag-key="todo"] .tagDot {
-        background: var(--warn);
-      }
-      .tagBox[data-tag-key="new"] .tagDot {
-        background: color-mix(in srgb, var(--accent) 70%, white);
-      }
-      .tagBox[data-tag-key="weak"] .tagDot {
-        background: color-mix(in srgb, var(--danger) 70%, white);
-      }
-      .tagBox[data-tag-key="strong"] .tagDot {
-        background: var(--ok);
-      }
-
-      .tagSelect {
-        border: none;
-        background: transparent;
-        color: var(--text);
-        outline: none;
-        font-size: 13px;
-      }
-
-      .item details {
-        margin: 0;
-        border-top: 1px solid var(--border);
-        padding: 10px 12px 12px;
-      }
-
-      .groupTitle {
-        margin-top: 16px;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .groupTitle h2 {
-        margin: 0;
-        font-size: 15px;
-        letter-spacing: -0.01em;
+        border-color: var(--borderStrong);
       }
     </style>
   </head>
 	  <body id="top">
 	    <div class="topbar">
 	      <div class="container">
-	        <div class="row" style="justify-content: space-between; gap: 12px">
-	          <div>
+	        <div class="topbarHeader">
+	          <div class="brandBlock">
 	            <h1>macOS 快捷键学习清单</h1>
 	            <div class="sub">
 	              给每个快捷键打标签：待学习 / 陌生 / 不熟练 / 熟练（可自定义）
 	            </div>
 	          </div>
-	          <div class="stats" id="stats">—</div>
+	          <div class="progressCard" aria-label="学习熟练度">
+	            <div class="progressHeader">
+	              <span>熟练进度</span>
+	              <strong id="progressText">0 / 0（0%）</strong>
+	            </div>
+	            <div
+	              class="progressTrack"
+	              id="progressTrack"
+	              role="progressbar"
+	              aria-label="学习熟练度百分比"
+	              aria-valuemin="0"
+	              aria-valuemax="100"
+	              aria-valuenow="0"
+	            >
+	              <div class="progressFill" id="progressFill"></div>
+	            </div>
+	          </div>
 	        </div>
 
 	        <div class="toolbar" role="region" aria-label="搜索与筛选">
@@ -762,18 +934,21 @@
 	        </div>
 
 	        <div class="togglesRow">
-	          <label class="toggle"
-	            ><input id="onlyReco" type="checkbox" />只看推荐</label
-	          >
-	          <label class="toggle"
-	            ><input id="showKeyNames" type="checkbox" />显示键名</label
-	          >
-	          <label class="toggle"
-	            ><input id="groupByCategory" type="checkbox" checked />按分类分组</label
-	          >
-	          <label class="toggle"
-	            ><input id="sortByTag" type="checkbox" checked />按标签排序</label
-	          >
+	          <div class="togglesGroup">
+	            <label class="toggle"
+	              ><input id="onlyReco" type="checkbox" />只看推荐</label
+	            >
+	            <label class="toggle"
+	              ><input id="showKeyNames" type="checkbox" />显示键名</label
+	            >
+	            <label class="toggle"
+	              ><input id="groupByCategory" type="checkbox" checked />按分类分组</label
+	            >
+	            <label class="toggle"
+	              ><input id="sortByTag" type="checkbox" checked />按标签排序</label
+	            >
+	          </div>
+	          <div class="stats" id="stats">—</div>
 	        </div>
 	      </div>
 	    </div>
@@ -807,6 +982,7 @@
 	        <div id="empty" class="empty" style="display: none">
 	          没有匹配的快捷键。可以试试：把关键词换成更通用的词（例如「复制」「截图」），或把「分类/标签」切回“全部”，再取消「只看推荐」。
 	        </div>
+	        <nav id="pagination" class="pagination" aria-label="分页导航"></nav>
 	      </main>
 
 	      <div class="footer">
@@ -2229,6 +2405,36 @@
         },
       ];
 
+      const TAGS_PRESET = ["待学习", "陌生", "不熟练", "熟练"];
+      const DEFAULT_TAG = "待学习";
+      const STORAGE_TAGS_KEY = "macShortcutLearningTags.v1";
+      const STORAGE_CUSTOM_TAGS_KEY = "macShortcutCustomTags.v1";
+      const STORAGE_PAGE_SIZE_KEY = "macShortcutPageSize.v1";
+      const PAGE_SIZE_OPTIONS = [10, 15, 20, 50, "all"];
+      const DEFAULT_PAGE_SIZE = 15;
+
+      function loadPageSize() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PAGE_SIZE_KEY);
+          if (!raw) return DEFAULT_PAGE_SIZE;
+          const cleaned = raw.replace(/^"+|"+$/g, "").trim();
+          if (cleaned === "all") return "all";
+          const num = Number(cleaned);
+          if (PAGE_SIZE_OPTIONS.includes(num)) return num;
+          return DEFAULT_PAGE_SIZE;
+        } catch (_) {
+          return DEFAULT_PAGE_SIZE;
+        }
+      }
+
+      function savePageSize(value) {
+        try {
+          localStorage.setItem(STORAGE_PAGE_SIZE_KEY, String(value));
+        } catch (_) {
+          // ignore
+        }
+      }
+
       const state = {
         q: "",
         category: "all",
@@ -2238,12 +2444,9 @@
         expanded: false,
         groupByCategory: true,
         sortByTag: true,
+        page: 1,
+        pageSize: loadPageSize(),
       };
-
-      const TAGS_PRESET = ["待学习", "陌生", "不熟练", "熟练"];
-      const DEFAULT_TAG = "待学习";
-      const STORAGE_TAGS_KEY = "macShortcutLearningTags.v1";
-      const STORAGE_CUSTOM_TAGS_KEY = "macShortcutCustomTags.v1";
 
       const el = {
         q: document.getElementById("q"),
@@ -2253,7 +2456,11 @@
         tagFilterSelect: document.getElementById("tagFilterSelect"),
         resetTagsBtn: document.getElementById("resetTagsBtn"),
         results: document.getElementById("results"),
+        pagination: document.getElementById("pagination"),
         stats: document.getElementById("stats"),
+        progressText: document.getElementById("progressText"),
+        progressTrack: document.getElementById("progressTrack"),
+        progressFill: document.getElementById("progressFill"),
         empty: document.getElementById("empty"),
         onlyReco: document.getElementById("onlyReco"),
         showKeyNames: document.getElementById("showKeyNames"),
@@ -2535,7 +2742,104 @@
         return `${base}<option value="__custom__">+ 自定义…</option>`;
       }
 
-      function renderResults(items) {
+      function sortShortcuts(items) {
+        const catOrderMap = new Map(CATEGORIES.map((c) => [c.id, c.order]));
+        return items.slice().sort((a, b) => {
+          if (state.groupByCategory) {
+            const ca = catOrderMap.has(a.category)
+              ? catOrderMap.get(a.category)
+              : Number.MAX_SAFE_INTEGER;
+            const cb = catOrderMap.has(b.category)
+              ? catOrderMap.get(b.category)
+              : Number.MAX_SAFE_INTEGER;
+            if (ca !== cb) return ca - cb;
+          }
+          if (state.sortByTag) {
+            const ta = getTagFor(a.id);
+            const tb = getTagFor(b.id);
+            const oa = tagOrder(ta);
+            const ob = tagOrder(tb);
+            if (oa !== ob) return oa - ob;
+          }
+          const ra = a.recommended ? 0 : 1;
+          const rb = b.recommended ? 0 : 1;
+          if (ra !== rb) return ra - rb;
+          return a.title.localeCompare(b.title, "zh-Hans-CN");
+        });
+      }
+
+      function paginateItems(sortedItems) {
+        const total = sortedItems.length;
+        if (state.pageSize === "all") {
+          state.page = 1;
+          return {
+            pageItems: sortedItems,
+            total,
+            totalPages: 1,
+            page: 1,
+            startIndex: total > 0 ? 1 : 0,
+            endIndex: total,
+          };
+        }
+        const size = Number(state.pageSize) || DEFAULT_PAGE_SIZE;
+        const totalPages = Math.max(1, Math.ceil(total / size));
+        const safePage = Math.min(Math.max(1, Math.floor(Number(state.page) || 1)), totalPages);
+        state.page = safePage;
+        const start = (safePage - 1) * size;
+        const pageItems = sortedItems.slice(start, start + size);
+        return {
+          pageItems,
+          total,
+          totalPages,
+          page: safePage,
+          startIndex: pageItems.length > 0 ? start + 1 : 0,
+          endIndex: start + pageItems.length,
+        };
+      }
+
+      function buildPageTokens(current, totalPages) {
+        if (totalPages <= 7) {
+          return Array.from({ length: totalPages }, (_, i) => i + 1);
+        }
+        const pages = new Set([1, totalPages, current - 1, current, current + 1]);
+        if (current <= 3) {
+          pages.add(2);
+          pages.add(3);
+          pages.add(4);
+        }
+        if (current >= totalPages - 2) {
+          pages.add(totalPages - 3);
+          pages.add(totalPages - 2);
+          pages.add(totalPages - 1);
+        }
+        const sorted = Array.from(pages)
+          .filter((p) => p >= 1 && p <= totalPages)
+          .sort((a, b) => a - b);
+        const tokens = [];
+        for (let i = 0; i < sorted.length; i++) {
+          if (i > 0 && sorted[i] - sorted[i - 1] > 1) {
+            tokens.push("...");
+          }
+          tokens.push(sorted[i]);
+        }
+        return tokens;
+      }
+
+      function scrollToShortcutsTop() {
+        const titleEl = document.getElementById("shortcutsTitle");
+        if (!titleEl) return;
+        const topbar = document.querySelector(".topbar");
+        const offset = (topbar ? topbar.getBoundingClientRect().height : 0) + 12;
+        const top = titleEl.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+
+      function renderResults(pageItems, totalByCat) {
+        if (pageItems.length === 0) {
+          el.results.innerHTML = "";
+          return;
+        }
+
         const listHeader = `
           <div class="listHeader">
             <div>快捷键</div>
@@ -2544,38 +2848,26 @@
           </div>
         `;
 
-        const cats = CATEGORIES.slice().sort((a, b) => a.order - b.order);
-        const byCat = new Map();
-        for (const s of items) {
-          if (!byCat.has(s.category)) byCat.set(s.category, []);
-          byCat.get(s.category).push(s);
-        }
-
-        function sortList(list) {
-          list.sort((a, b) => {
-            if (state.sortByTag) {
-              const ta = getTagFor(a.id);
-              const tb = getTagFor(b.id);
-              const oa = tagOrder(ta);
-              const ob = tagOrder(tb);
-              if (oa !== ob) return oa - ob;
-            }
-            const ra = a.recommended ? 0 : 1;
-            const rb = b.recommended ? 0 : 1;
-            if (ra !== rb) return ra - rb;
-            return a.title.localeCompare(b.title, "zh-Hans-CN");
-          });
-        }
-
         const html = [];
         if (state.groupByCategory) {
+          const cats = CATEGORIES.slice().sort((a, b) => a.order - b.order);
+          const byCat = new Map();
+          for (const s of pageItems) {
+            if (!byCat.has(s.category)) byCat.set(s.category, []);
+            byCat.get(s.category).push(s);
+          }
+
           for (const cat of cats) {
             const list = byCat.get(cat.id) || [];
             if (!list.length) continue;
-            sortList(list);
+            const catTotal = totalByCat.get(cat.id) || list.length;
+            const countText =
+              list.length === catTotal
+                ? `（${list.length} 条）`
+                : `（本页 ${list.length} / 共 ${catTotal} 条）`;
             html.push(`
               <div class="groupTitle" id="cat_${escapeHtml(cat.id)}">
-                <h2>${escapeHtml(cat.name)} <span class="sub">（${list.length}）</span></h2>
+                <h2>${escapeHtml(cat.name)} <span class="sub">${escapeHtml(countText)}</span></h2>
                 <a class="anchor" href="#cat_${escapeHtml(cat.id)}">#</a>
               </div>
               <div class="list">
@@ -2585,12 +2877,10 @@
             `);
           }
         } else {
-          const all = items.slice();
-          sortList(all);
           html.push(`
             <div class="list">
               ${listHeader}
-              ${all.map(renderShortcutRow).join("")}
+              ${pageItems.map(renderShortcutRow).join("")}
             </div>
           `);
         }
@@ -2630,6 +2920,80 @@
         if (state.expanded) {
           el.results.querySelectorAll("details").forEach((d) => (d.open = true));
         }
+      }
+
+      function renderPagination(pageMeta) {
+        const sizeOptionsHtml = PAGE_SIZE_OPTIONS.map((opt) => {
+          const val = String(opt);
+          const label = opt === "all" ? "全部" : `${opt} 条`;
+          const selected = String(state.pageSize) === val ? ' selected="selected"' : "";
+          return `<option value="${val}"${selected}>${label}</option>`;
+        }).join("");
+
+        const summaryText =
+          pageMeta.total === 0
+            ? "共 0 条"
+            : `共 ${pageMeta.total} 条 · 第 ${pageMeta.page} / ${pageMeta.totalPages} 页`;
+
+        const showNav = pageMeta.total > 0 && state.pageSize !== "all";
+        let navHtml = "";
+        if (showNav) {
+          const tokens = buildPageTokens(pageMeta.page, pageMeta.totalPages);
+          const prevDisabled = pageMeta.page <= 1 ? " disabled" : "";
+          const nextDisabled = pageMeta.page >= pageMeta.totalPages ? " disabled" : "";
+          const pagesHtml = tokens
+            .map((tok) => {
+              if (tok === "...") {
+                return `<span class="pageEllipsis" aria-hidden="true">…</span>`;
+              }
+              const isCurrent = tok === pageMeta.page;
+              return `<button type="button" class="pageBtn${isCurrent ? " active" : ""}" data-page="${tok}"${
+                isCurrent ? ' aria-current="page"' : ""
+              }>${tok}</button>`;
+            })
+            .join("");
+          navHtml = `
+            <div class="paginationNav">
+              <button type="button" class="pageBtn" data-page="${pageMeta.page - 1}"${prevDisabled}>上一页</button>
+              ${pagesHtml}
+              <button type="button" class="pageBtn" data-page="${pageMeta.page + 1}"${nextDisabled}>下一页</button>
+            </div>
+          `;
+        }
+
+        el.pagination.innerHTML = `
+          <div class="paginationMeta">
+            <span>${escapeHtml(summaryText)}</span>
+            <label class="pageSizeLabel">
+              每页
+              <select id="pageSizeSelect" class="field pageSizeSelect" aria-label="每页显示条数">
+                ${sizeOptionsHtml}
+              </select>
+            </label>
+          </div>
+          ${navHtml}
+        `;
+
+        const sizeSel = el.pagination.querySelector("#pageSizeSelect");
+        if (sizeSel) {
+          sizeSel.addEventListener("change", () => {
+            const val = sizeSel.value;
+            state.pageSize = val === "all" ? "all" : Number(val) || DEFAULT_PAGE_SIZE;
+            savePageSize(state.pageSize);
+            state.page = 1;
+            render();
+          });
+        }
+
+        el.pagination.querySelectorAll("button[data-page]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetPage = Number(btn.getAttribute("data-page"));
+            if (!Number.isFinite(targetPage) || targetPage === state.page) return;
+            state.page = targetPage;
+            render();
+            scrollToShortcutsTop();
+          });
+        });
       }
 
       function renderComboForItem(item) {
@@ -2694,18 +3058,35 @@
         `;
       }
 
-      function renderStats(visibleCount) {
+      function renderProgress() {
+        const total = SHORTCUTS.length;
+        let strongCount = 0;
+        for (const s of SHORTCUTS) {
+          if (getTagFor(s.id) === "熟练") strongCount++;
+        }
+        const pct = total > 0 ? Math.round((strongCount / total) * 100) : 0;
+        el.progressText.textContent = `${strongCount} / ${total}（${pct}%）`;
+        el.progressFill.style.width = `${pct}%`;
+        el.progressTrack.setAttribute("aria-valuenow", String(pct));
+      }
+
+      function renderStats(visibleItems, pageMeta) {
         const total = SHORTCUTS.length;
         const q = normalizeText(state.q);
-        const visible = filteredShortcuts();
         const counts = {};
-        for (const s of visible) {
+        for (const s of visibleItems) {
           const t = getTagFor(s.id);
           counts[t] = (counts[t] || 0) + 1;
         }
         const orderedTags = allTagOptions().slice().sort((a, b) => tagOrder(a) - tagOrder(b));
         const pieces = [];
-        pieces.push(`显示 ${visibleCount}/${total}`);
+        if (pageMeta.total === 0) {
+          pieces.push(`显示 0 / ${total} 条`);
+        } else if (state.pageSize === "all") {
+          pieces.push(`显示全部 ${pageMeta.total} / ${total} 条`);
+        } else {
+          pieces.push(`第 ${pageMeta.startIndex}–${pageMeta.endIndex} 条 / 共 ${pageMeta.total} 条（总计 ${total}）`);
+        }
         if (state.category !== "all") pieces.push(`分类：${getCategoryName(state.category)}`);
         if (state.tagFilter !== "all") pieces.push(`标签：${state.tagFilter}`);
         if (q) pieces.push(`关键词：${state.q}`);
@@ -2721,20 +3102,30 @@
         renderCategorySelect();
         renderTagFilterSelect();
         renderPowerTips();
-        const items = filteredShortcuts();
-        renderResults(items);
-        renderStats(items.length);
-        el.empty.style.display = items.length === 0 ? "block" : "none";
+        renderProgress();
+        const filtered = filteredShortcuts();
+        const totalByCat = new Map();
+        for (const s of filtered) {
+          totalByCat.set(s.category, (totalByCat.get(s.category) || 0) + 1);
+        }
+        const sorted = sortShortcuts(filtered);
+        const pageMeta = paginateItems(sorted);
+        renderResults(pageMeta.pageItems, totalByCat);
+        renderPagination(pageMeta);
+        renderStats(filtered, pageMeta);
+        el.empty.style.display = filtered.length === 0 ? "block" : "none";
         el.expandBtn.textContent = state.expanded ? "收起说明" : "展开说明";
       }
 
       el.q.addEventListener("input", () => {
         state.q = el.q.value;
+        state.page = 1;
         render();
       });
       el.clearBtn.addEventListener("click", () => {
         el.q.value = "";
         state.q = "";
+        state.page = 1;
         render();
         el.q.focus();
       });
@@ -2745,6 +3136,7 @@
       });
       el.onlyReco.addEventListener("change", () => {
         state.onlyReco = el.onlyReco.checked;
+        state.page = 1;
         render();
       });
       el.showKeyNames.addEventListener("change", () => {
@@ -2753,24 +3145,29 @@
       });
       el.groupByCategory.addEventListener("change", () => {
         state.groupByCategory = el.groupByCategory.checked;
+        state.page = 1;
         render();
       });
       el.sortByTag.addEventListener("change", () => {
         state.sortByTag = el.sortByTag.checked;
+        state.page = 1;
         render();
       });
       el.categorySelect.addEventListener("change", () => {
         state.category = el.categorySelect.value || "all";
+        state.page = 1;
         render();
       });
       el.tagFilterSelect.addEventListener("change", () => {
         state.tagFilter = el.tagFilterSelect.value || "all";
+        state.page = 1;
         render();
       });
       el.resetTagsBtn.addEventListener("click", () => {
         const ok = window.confirm("确认把所有快捷键的学习标签重置为“待学习”？");
         if (!ok) return;
         resetAllTags();
+        state.page = 1;
         render();
         showToast("已重置：全部为待学习");
       });
